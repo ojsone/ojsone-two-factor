@@ -1,0 +1,558 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: \n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "plugins.generic.ojsoneTwoFactor.displayName"
+msgstr "OJS One · Verificación en dos pasos"
+
+msgid "plugins.generic.ojsoneTwoFactor.description"
+msgstr "Exige un código de una aplicación de autenticación (TOTP) además de la contraseña a las funciones que elija el administrador del sitio. Incluye códigos de respaldo, navegadores de confianza y restablecimiento por el administrador. Se aplica a todas las revistas de la instalación."
+
+msgid "plugins.generic.ojsoneTwoFactor.manage"
+msgstr "Administrar"
+
+msgid "plugins.generic.ojsoneTwoFactor.eyebrow"
+msgstr "Verificación en dos pasos"
+
+msgid "plugins.generic.ojsoneTwoFactor.signedInAs"
+msgstr "Sesión iniciada como {$username}"
+
+msgid "plugins.generic.ojsoneTwoFactor.signOut"
+msgstr "Cerrar sesión"
+
+msgid "plugins.generic.ojsoneTwoFactor.blocked"
+msgstr "Complete la verificación en dos pasos para continuar."
+
+msgid "plugins.generic.ojsoneTwoFactor.tab"
+msgstr "Verificación en dos pasos"
+
+msgid "plugins.generic.ojsoneTwoFactor.tab.browsers"
+msgstr "Navegadores de confianza: {$number}"
+
+msgid "plugins.generic.ojsoneTwoFactor.tab.manage"
+msgstr "Gestionar la verificación"
+
+msgid "plugins.generic.ojsoneTwoFactor.verify.title"
+msgstr "Confirme que es usted"
+
+msgid "plugins.generic.ojsoneTwoFactor.verify.lead"
+msgstr "Abra su aplicación de autenticación e ingrese el código de 6 dígitos que muestra para esta cuenta."
+
+msgid "plugins.generic.ojsoneTwoFactor.verify.leadBackup"
+msgstr "Ingrese uno de los códigos de respaldo que guardó al configurar la verificación. Cada código sirve una sola vez."
+
+msgid "plugins.generic.ojsoneTwoFactor.verify.codeLabel"
+msgstr "Código de 6 dígitos"
+
+msgid "plugins.generic.ojsoneTwoFactor.verify.backupLabel"
+msgstr "Código de respaldo"
+
+msgid "plugins.generic.ojsoneTwoFactor.verify.trust"
+msgstr "No volver a pedir el código en este navegador durante {$days} días"
+
+msgid "plugins.generic.ojsoneTwoFactor.verify.submit"
+msgstr "Verificar"
+
+msgid "plugins.generic.ojsoneTwoFactor.verify.useBackup"
+msgstr "No tengo mi teléfono: usar un código de respaldo"
+
+msgid "plugins.generic.ojsoneTwoFactor.verify.useApp"
+msgstr "Usar el código de la aplicación"
+
+msgid "plugins.generic.ojsoneTwoFactor.verify.lost"
+msgstr "Si perdió el teléfono y los códigos de respaldo, pida al administrador de la revista o del sitio que restablezca su verificación."
+
+msgid "plugins.generic.ojsoneTwoFactor.setup.title"
+msgstr "Active la verificación en dos pasos"
+
+msgid "plugins.generic.ojsoneTwoFactor.setup.titleReplace"
+msgstr "Configure su nuevo teléfono"
+
+msgid "plugins.generic.ojsoneTwoFactor.setup.lead"
+msgstr "Además de la contraseña, se le pedirá un código que cambia cada 30 segundos en su teléfono. Así, nadie puede entrar a su cuenta solo con la contraseña."
+
+msgid "plugins.generic.ojsoneTwoFactor.setup.leadRequired"
+msgstr "Su función en la revista exige la verificación en dos pasos. Configúrela ahora para continuar; tarda unos dos minutos."
+
+msgid "plugins.generic.ojsoneTwoFactor.setup.leadReplace"
+msgstr "Escanee este código con el teléfono nuevo. La configuración anterior seguirá activa hasta que confirme el primer código."
+
+msgid "plugins.generic.ojsoneTwoFactor.setup.step1"
+msgstr "Instale una aplicación de autenticación"
+
+msgid "plugins.generic.ojsoneTwoFactor.setup.step1Help"
+msgstr "Sirve cualquiera compatible con TOTP: Google Authenticator, Microsoft Authenticator, Authy, 1Password u otra que ya use."
+
+msgid "plugins.generic.ojsoneTwoFactor.setup.step2"
+msgstr "Escanee el código QR"
+
+msgid "plugins.generic.ojsoneTwoFactor.setup.qrLabel"
+msgstr "Código QR para la aplicación de autenticación"
+
+msgid "plugins.generic.ojsoneTwoFactor.setup.manual"
+msgstr "Si no puede escanearlo, agregue la cuenta a mano con estos datos:"
+
+msgid "plugins.generic.ojsoneTwoFactor.setup.manualAccount"
+msgstr "Cuenta"
+
+msgid "plugins.generic.ojsoneTwoFactor.setup.manualKey"
+msgstr "Clave"
+
+msgid "plugins.generic.ojsoneTwoFactor.setup.manualType"
+msgstr "Tipo"
+
+msgid "plugins.generic.ojsoneTwoFactor.setup.manualTypeValue"
+msgstr "Basada en tiempo, 6 dígitos"
+
+msgid "plugins.generic.ojsoneTwoFactor.setup.step3"
+msgstr "Ingrese el código que muestra la aplicación"
+
+msgid "plugins.generic.ojsoneTwoFactor.setup.submit"
+msgstr "Activar"
+
+msgid "plugins.generic.ojsoneTwoFactor.codes.title"
+msgstr "Guarde sus códigos de respaldo"
+
+msgid "plugins.generic.ojsoneTwoFactor.codes.enabled"
+msgstr "La verificación en dos pasos quedó activada."
+
+msgid "plugins.generic.ojsoneTwoFactor.codes.replaced"
+msgstr "Su nuevo teléfono quedó configurado. El anterior ya no genera códigos válidos."
+
+msgid "plugins.generic.ojsoneTwoFactor.codes.lead"
+msgstr "Si pierde el teléfono, podrá entrar con uno de estos códigos. Cada uno sirve una sola vez. Esta es la única vez que se muestran."
+
+msgid "plugins.generic.ojsoneTwoFactor.codes.download"
+msgstr "Descargar .txt"
+
+msgid "plugins.generic.ojsoneTwoFactor.codes.print"
+msgstr "Imprimir"
+
+msgid "plugins.generic.ojsoneTwoFactor.codes.warning"
+msgstr "Guárdelos fuera del teléfono: en un gestor de contraseñas o impresos en un lugar seguro. Quien los tenga puede reemplazar a su teléfono."
+
+msgid "plugins.generic.ojsoneTwoFactor.codes.saved"
+msgstr "Guardé los códigos en un lugar seguro"
+
+msgid "plugins.generic.ojsoneTwoFactor.codes.continue"
+msgstr "Continuar"
+
+msgid "plugins.generic.ojsoneTwoFactor.codes.fileNote"
+msgstr "Códigos de respaldo de la verificación en dos pasos, generados el {$date}. Cada código sirve una sola vez."
+
+msgid "plugins.generic.ojsoneTwoFactor.security.title"
+msgstr "Verificación en dos pasos"
+
+msgid "plugins.generic.ojsoneTwoFactor.security.eyebrow"
+msgstr "OJS One · Seguridad de la cuenta"
+
+msgid "plugins.generic.ojsoneTwoFactor.security.headlineOn"
+msgstr "Su cuenta está protegida con verificación en dos pasos"
+
+msgid "plugins.generic.ojsoneTwoFactor.security.headlineOff"
+msgstr "Su cuenta solo está protegida por la contraseña"
+
+msgid "plugins.generic.ojsoneTwoFactor.security.headlineRequired"
+msgstr "Su función exige la verificación en dos pasos"
+
+msgid "plugins.generic.ojsoneTwoFactor.security.subhead"
+msgstr "Al entrar se le pide la contraseña y un código de su teléfono. Si alguien obtiene la contraseña, sin el teléfono no puede entrar."
+
+msgid "plugins.generic.ojsoneTwoFactor.security.enable"
+msgstr "Activar la verificación"
+
+msgid "plugins.generic.ojsoneTwoFactor.security.impersonating"
+msgstr "Está viendo la cuenta de otro usuario. Solo esa persona puede cambiar su verificación en dos pasos."
+
+msgid "plugins.generic.ojsoneTwoFactor.security.status"
+msgstr "Estado"
+
+msgid "plugins.generic.ojsoneTwoFactor.security.statusOn"
+msgstr "Activada"
+
+msgid "plugins.generic.ojsoneTwoFactor.security.since"
+msgstr "Desde el {$date}"
+
+msgid "plugins.generic.ojsoneTwoFactor.security.codesLeft"
+msgstr "Códigos de respaldo"
+
+msgid "plugins.generic.ojsoneTwoFactor.security.codesLow"
+msgstr "Le quedan pocos códigos: genere unos nuevos."
+
+msgid "plugins.generic.ojsoneTwoFactor.security.codesOk"
+msgstr "Disponibles para emergencias"
+
+msgid "plugins.generic.ojsoneTwoFactor.security.browsers"
+msgstr "Navegadores de confianza"
+
+msgid "plugins.generic.ojsoneTwoFactor.security.browsersDays"
+msgstr "No piden código durante {$days} días"
+
+msgid "plugins.generic.ojsoneTwoFactor.security.browsersOff"
+msgstr "Desactivados por el administrador"
+
+msgid "plugins.generic.ojsoneTwoFactor.security.manage"
+msgstr "Gestionar"
+
+msgid "plugins.generic.ojsoneTwoFactor.security.currentCode"
+msgstr "Código de su aplicación"
+
+msgid "plugins.generic.ojsoneTwoFactor.security.regenerate"
+msgstr "Generar códigos de respaldo nuevos"
+
+msgid "plugins.generic.ojsoneTwoFactor.security.regenerateHelp"
+msgstr "Los códigos anteriores dejarán de funcionar."
+
+msgid "plugins.generic.ojsoneTwoFactor.security.regenerateSubmit"
+msgstr "Generar códigos"
+
+msgid "plugins.generic.ojsoneTwoFactor.security.replace"
+msgstr "Cambiar de teléfono"
+
+msgid "plugins.generic.ojsoneTwoFactor.security.replaceHelp"
+msgstr "Configure la aplicación en un teléfono nuevo. Recibirá también códigos de respaldo nuevos."
+
+msgid "plugins.generic.ojsoneTwoFactor.security.replaceSubmit"
+msgstr "Configurar otro teléfono"
+
+msgid "plugins.generic.ojsoneTwoFactor.security.disable"
+msgstr "Desactivar"
+
+msgid "plugins.generic.ojsoneTwoFactor.security.disableHelp"
+msgstr "Su cuenta volverá a quedar protegida solo por la contraseña."
+
+msgid "plugins.generic.ojsoneTwoFactor.security.disableRequired"
+msgstr "Su función exige la verificación, por lo que no se puede desactivar. Si cambió de teléfono, use «Cambiar de teléfono»."
+
+msgid "plugins.generic.ojsoneTwoFactor.security.disableSubmit"
+msgstr "Desactivar la verificación"
+
+msgid "plugins.generic.ojsoneTwoFactor.security.browser"
+msgstr "Navegador"
+
+msgid "plugins.generic.ojsoneTwoFactor.security.browserAdded"
+msgstr "Agregado"
+
+msgid "plugins.generic.ojsoneTwoFactor.security.browserUsed"
+msgstr "Último uso"
+
+msgid "plugins.generic.ojsoneTwoFactor.security.browserExpires"
+msgstr "Vence"
+
+msgid "plugins.generic.ojsoneTwoFactor.security.thisBrowser"
+msgstr "Este navegador"
+
+msgid "plugins.generic.ojsoneTwoFactor.security.revoke"
+msgstr "Quitar"
+
+msgid "plugins.generic.ojsoneTwoFactor.security.revokeAll"
+msgstr "Quitar todos los navegadores"
+
+msgid "plugins.generic.ojsoneTwoFactor.security.noBrowsers"
+msgstr "No hay navegadores de confianza. Se le pedirá el código cada vez que inicie sesión."
+
+msgid "plugins.generic.ojsoneTwoFactor.security.activity"
+msgstr "Actividad reciente"
+
+msgid "plugins.generic.ojsoneTwoFactor.security.byAdmin"
+msgstr "por un administrador"
+
+msgid "plugins.generic.ojsoneTwoFactor.notice.backupUsed"
+msgstr "Entró con un código de respaldo. Le quedan {$number}."
+
+msgid "plugins.generic.ojsoneTwoFactor.notice.backupUsedLow"
+msgstr "Entró con un código de respaldo y le quedan {$number}. Genere códigos nuevos en su perfil, pestaña «Verificación en dos pasos»."
+
+msgid "plugins.generic.ojsoneTwoFactor.notice.browserRevoked"
+msgstr "El navegador ya no es de confianza."
+
+msgid "plugins.generic.ojsoneTwoFactor.notice.browsersRevoked"
+msgstr "Se quitaron todos los navegadores de confianza."
+
+msgid "plugins.generic.ojsoneTwoFactor.notice.disabled"
+msgstr "La verificación en dos pasos quedó desactivada."
+
+msgid "plugins.generic.ojsoneTwoFactor.notice.settingsSaved"
+msgstr "La configuración quedó guardada."
+
+msgid "plugins.generic.ojsoneTwoFactor.notice.reset"
+msgstr "Se restableció la verificación de {$username}. Deberá configurarla de nuevo al iniciar sesión."
+
+msgid "plugins.generic.ojsoneTwoFactor.error.invalid"
+msgstr "El código no es correcto o ya se usó. Intentos restantes antes de un bloqueo temporal: {$number}."
+
+msgid "plugins.generic.ojsoneTwoFactor.error.locked"
+msgstr "Demasiados intentos fallidos. Vuelva a intentarlo en {$minutes} min."
+
+msgid "plugins.generic.ojsoneTwoFactor.error.unreadable"
+msgstr "Su configuración no se puede leer porque cambió la clave de cifrado del sitio. Pida al administrador que restablezca su verificación."
+
+msgid "plugins.generic.ojsoneTwoFactor.error.setupInvalid"
+msgstr "El código no coincide. Revise que la hora del teléfono sea automática e ingrese el código que se muestra ahora."
+
+msgid "plugins.generic.ojsoneTwoFactor.error.confirmInvalid"
+msgstr "El código no es correcto. No se hizo ningún cambio."
+
+msgid "plugins.generic.ojsoneTwoFactor.error.cannotDisable"
+msgstr "Su función exige la verificación en dos pasos; no se puede desactivar."
+
+msgid "plugins.generic.ojsoneTwoFactor.error.cannotReset"
+msgstr "No tiene permiso para restablecer la verificación de ese usuario."
+
+msgid "plugins.generic.ojsoneTwoFactor.forbidden.title"
+msgstr "Acceso no permitido"
+
+msgid "plugins.generic.ojsoneTwoFactor.forbidden.message"
+msgstr "Su cuenta no tiene permiso para esta acción."
+
+msgid "plugins.generic.ojsoneTwoFactor.browser.unknown"
+msgstr "Navegador desconocido"
+
+msgid "plugins.generic.ojsoneTwoFactor.browser.on"
+msgstr "{$browser} en {$system}"
+
+msgid "plugins.generic.ojsoneTwoFactor.event.enabled"
+msgstr "Verificación activada"
+
+msgid "plugins.generic.ojsoneTwoFactor.event.replaced"
+msgstr "Teléfono cambiado"
+
+msgid "plugins.generic.ojsoneTwoFactor.event.disabled"
+msgstr "Verificación desactivada"
+
+msgid "plugins.generic.ojsoneTwoFactor.event.reset"
+msgstr "Verificación restablecida"
+
+msgid "plugins.generic.ojsoneTwoFactor.event.backup_used"
+msgstr "Ingreso con código de respaldo"
+
+msgid "plugins.generic.ojsoneTwoFactor.event.codes_regenerated"
+msgstr "Códigos de respaldo nuevos"
+
+msgid "plugins.generic.ojsoneTwoFactor.event.locked"
+msgstr "Bloqueo temporal por intentos fallidos"
+
+msgid "plugins.generic.ojsoneTwoFactor.event.browser_trusted"
+msgstr "Navegador de confianza agregado"
+
+msgid "plugins.generic.ojsoneTwoFactor.event.browser_revoked"
+msgstr "Navegador de confianza quitado"
+
+msgid "plugins.generic.ojsoneTwoFactor.event.browsers_revoked"
+msgstr "Todos los navegadores de confianza quitados"
+
+msgid "plugins.generic.ojsoneTwoFactor.role.1"
+msgstr "Administrador del sitio"
+
+msgid "plugins.generic.ojsoneTwoFactor.role.16"
+msgstr "Administrador y editor de la revista"
+
+msgid "plugins.generic.ojsoneTwoFactor.role.17"
+msgstr "Editor de sección y editor invitado"
+
+msgid "plugins.generic.ojsoneTwoFactor.role.4097"
+msgstr "Asistente (corrector, maquetador)"
+
+msgid "plugins.generic.ojsoneTwoFactor.role.4096"
+msgstr "Revisor"
+
+msgid "plugins.generic.ojsoneTwoFactor.role.65536"
+msgstr "Autor"
+
+msgid "plugins.generic.ojsoneTwoFactor.admin.title"
+msgstr "Administración de la verificación en dos pasos"
+
+msgid "plugins.generic.ojsoneTwoFactor.admin.eyebrow"
+msgstr "OJS One · Verificación en dos pasos"
+
+msgid "plugins.generic.ojsoneTwoFactor.admin.headlineManager"
+msgstr "Restablezca la verificación de los usuarios de su revista"
+
+msgid "plugins.generic.ojsoneTwoFactor.admin.headlineNone"
+msgstr "Ninguna función exige todavía la verificación"
+
+msgid "plugins.generic.ojsoneTwoFactor.admin.headlineDone"
+msgstr "Los {$number} usuarios obligados ya usan la verificación"
+
+msgid "plugins.generic.ojsoneTwoFactor.admin.headlinePendingOne"
+msgstr "Falta 1 de {$total} usuarios obligados por configurar la verificación"
+
+msgid "plugins.generic.ojsoneTwoFactor.admin.headlinePending"
+msgstr "Faltan {$number} de {$total} usuarios obligados por configurar la verificación"
+
+msgid "plugins.generic.ojsoneTwoFactor.admin.requiredFor"
+msgstr "Obligatoria para: {$roles}. Se les pedirá configurarla en su próximo inicio de sesión."
+
+msgid "plugins.generic.ojsoneTwoFactor.admin.requiredForNone"
+msgstr "Los usuarios pueden activarla de forma voluntaria desde su perfil."
+
+
+
+msgid "plugins.generic.ojsoneTwoFactor.admin.kpiRequired"
+msgstr "Usuarios obligados"
+
+msgid "plugins.generic.ojsoneTwoFactor.admin.kpiReady"
+msgstr "Con verificación"
+
+msgid "plugins.generic.ojsoneTwoFactor.admin.kpiPending"
+msgstr "Sin configurar"
+
+msgid "plugins.generic.ojsoneTwoFactor.admin.kpiPendingHelp"
+msgstr "Se les pedirá al iniciar sesión"
+
+msgid "plugins.generic.ojsoneTwoFactor.admin.kpiEnrolled"
+msgstr "Total con verificación"
+
+msgid "plugins.generic.ojsoneTwoFactor.admin.settings"
+msgstr "Configuración del sitio"
+
+msgid "plugins.generic.ojsoneTwoFactor.admin.roles"
+msgstr "Funciones que deben usar la verificación"
+
+msgid "plugins.generic.ojsoneTwoFactor.admin.rolesHelp"
+msgstr "Se aplica si el usuario tiene la función en cualquier revista. Los demás pueden activarla de forma voluntaria. Los revisores que entran por el enlace de la invitación solo deben verificarse si además tienen una función marcada."
+
+msgid "plugins.generic.ojsoneTwoFactor.admin.trustedDays"
+msgstr "Días de navegador de confianza"
+
+msgid "plugins.generic.ojsoneTwoFactor.admin.trustedDaysHelp"
+msgstr "Durante cuántos días un navegador marcado como de confianza no pide el código. 0 desactiva la opción; máximo {$max}."
+
+msgid "plugins.generic.ojsoneTwoFactor.admin.issuer"
+msgstr "Nombre en la aplicación"
+
+msgid "plugins.generic.ojsoneTwoFactor.admin.issuerHelp"
+msgstr "Aparece en la aplicación de autenticación junto al código. Si lo deja vacío se usa el nombre del sitio. Cambiarlo no afecta a quienes ya la configuraron."
+
+msgid "plugins.generic.ojsoneTwoFactor.admin.pendingList"
+msgstr "Usuarios obligados sin configurar"
+
+msgid "plugins.generic.ojsoneTwoFactor.admin.pendingListHelp"
+msgstr "Hasta 50 usuarios activos, por nombre de usuario. Deberán configurarla en su próximo inicio de sesión."
+
+msgid "plugins.generic.ojsoneTwoFactor.admin.lastLogin"
+msgstr "Último ingreso"
+
+msgid "plugins.generic.ojsoneTwoFactor.admin.reset"
+msgstr "Restablecer a un usuario"
+
+msgid "plugins.generic.ojsoneTwoFactor.admin.resetHelp"
+msgstr "Si alguien perdió el teléfono y los códigos de respaldo, restablezca su verificación: se borran su clave, sus códigos y sus navegadores de confianza, y se cierran sus sesiones abiertas. Antes, confirme su identidad por un medio distinto al correo de la cuenta."
+
+msgid "plugins.generic.ojsoneTwoFactor.admin.resetHelpManager"
+msgstr "Puede restablecer a los usuarios de esta revista que OJS le permite administrar. Se borran su clave, sus códigos y sus navegadores de confianza, y se cierran sus sesiones abiertas."
+
+msgid "plugins.generic.ojsoneTwoFactor.admin.search"
+msgstr "Buscar"
+
+msgid "plugins.generic.ojsoneTwoFactor.admin.searchPlaceholder"
+msgstr "Nombre, usuario o correo"
+
+msgid "plugins.generic.ojsoneTwoFactor.admin.noResults"
+msgstr "No se encontraron usuarios."
+
+msgid "plugins.generic.ojsoneTwoFactor.admin.codesLeft"
+msgstr "Códigos de respaldo: {$number}"
+
+msgid "plugins.generic.ojsoneTwoFactor.admin.locked"
+msgstr "Bloqueado"
+
+msgid "plugins.generic.ojsoneTwoFactor.admin.statusPending"
+msgstr "Obligatoria, sin configurar"
+
+msgid "plugins.generic.ojsoneTwoFactor.admin.statusOptional"
+msgstr "No activada"
+
+msgid "plugins.generic.ojsoneTwoFactor.admin.resetSubmit"
+msgstr "Restablecer"
+
+msgid "plugins.generic.ojsoneTwoFactor.admin.resetConfirm"
+msgstr "¿Restablecer la verificación de {$username}? Se cerrarán sus sesiones y deberá configurarla de nuevo."
+
+msgid "plugins.generic.ojsoneTwoFactor.admin.recovery"
+msgstr "Recuperación de emergencia"
+
+msgid "plugins.generic.ojsoneTwoFactor.admin.recoveryHelp"
+msgstr "Si ningún administrador puede entrar, restablezca a un usuario desde el servidor, en la carpeta de OJS:"
+
+msgid "plugins.generic.ojsoneTwoFactor.admin.recovery.usernamePlaceholder"
+msgstr "nombre_de_usuario"
+
+msgid "plugins.generic.ojsoneTwoFactor.admin.emergencyHelp"
+msgstr "Para suspender la verificación en todo el sitio sin desactivar el plugin, agregue esto a config.inc.php y quítelo al terminar:"
+
+msgid "plugins.generic.ojsoneTwoFactor.admin.remove"
+msgstr "Eliminar el plugin"
+
+msgid "plugins.generic.ojsoneTwoFactor.admin.removeHelp"
+msgstr "OJS no borra los datos de un plugin al eliminarlo: solo borra sus archivos. Antes de eliminarlo, use esta opción para borrar sus tres tablas (claves, códigos de respaldo, navegadores de confianza e historial), su configuración y su archivo de clave de cifrado. El plugin quedará desactivado y todos los usuarios perderán su verificación; si lo vuelve a activar, cada uno deberá configurarla de nuevo."
+
+msgid "plugins.generic.ojsoneTwoFactor.admin.removeWord"
+msgstr "BORRAR"
+
+msgid "plugins.generic.ojsoneTwoFactor.admin.removeWordLabel"
+msgstr "Para confirmar, escriba {$word}"
+
+msgid "plugins.generic.ojsoneTwoFactor.admin.removeSubmit"
+msgstr "Borrar todos los datos del plugin"
+
+msgid "plugins.generic.ojsoneTwoFactor.admin.removeConfirm"
+msgstr "¿Borrar todos los datos de la verificación en dos pasos? No se puede deshacer."
+
+msgid "plugins.generic.ojsoneTwoFactor.admin.removeCli"
+msgstr "También puede hacerlo desde el servidor, en la carpeta de OJS:"
+
+msgid "plugins.generic.ojsoneTwoFactor.error.removeWord"
+msgstr "Escriba {$word} para confirmar. No se borró nada."
+
+msgid "plugins.generic.ojsoneTwoFactor.notice.dataRemoved"
+msgstr "Se borraron los datos de la verificación en dos pasos y el plugin quedó desactivado. Ya puede eliminarlo de la lista de plugins."
+
+
+
+
+
+
+
+msgid "plugins.generic.ojsoneTwoFactor.backToProfile"
+msgstr "Volver a mi perfil"
+
+msgid "plugins.generic.ojsoneTwoFactor.backToSiteSettings"
+msgstr "Volver a la administración del sitio"
+
+msgid "plugins.generic.ojsoneTwoFactor.backToSecurity"
+msgstr "Volver a mi verificación"
+
+msgid "plugins.generic.ojsoneTwoFactor.security.currentCodeHelp"
+msgstr "Escriba el código de 6 dígitos que muestra ahora su aplicación de autenticación. Si no tiene el teléfono, puede usar uno de sus códigos de respaldo. Se pide para confirmar que es usted antes de hacer el cambio."
+
+msgid "plugins.generic.ojsoneTwoFactor.admin.key"
+msgstr "Clave de cifrado"
+
+msgid "plugins.generic.ojsoneTwoFactor.admin.keyFile"
+msgstr "La generó el plugin automáticamente y está guardada en la carpeta de archivos de OJS: {$path}. Incluya esa carpeta en las copias de seguridad (normalmente ya está, porque ahí se guardan los envíos): sin este archivo, todos los usuarios tendrían que configurar la verificación de nuevo."
+
+msgid "plugins.generic.ojsoneTwoFactor.admin.keyConfig"
+msgstr "Definida en config.inc.php ([ojsone2fa] encryption_key). Si la cambia, las claves existentes se vuelven a cifrar solas mientras la clave anterior siga disponible."
+
+msgid "plugins.generic.ojsoneTwoFactor.admin.keyDerived"
+msgstr "No se pudo guardar una clave propia; se usa una derivada de la configuración de OJS."
+
+msgid "plugins.generic.ojsoneTwoFactor.admin.keyNoFileTitle"
+msgstr "El plugin no pudo guardar su clave de cifrado."
+
+msgid "plugins.generic.ojsoneTwoFactor.admin.keyNoFile"
+msgstr "Intentó crear el archivo {$path}, en la carpeta de archivos de OJS, pero no tiene permiso de escritura. OJS necesita poder escribir en esa carpeta para guardar los envíos, así que conviene revisarlo con quien administra el servidor. Mientras tanto, la verificación funciona con una clave derivada de la configuración de OJS; cuando la carpeta tenga permiso, el plugin creará su clave y volverá a cifrar todo solo."
+
+msgid "plugins.generic.ojsoneTwoFactor.admin.keyNoFileWeak"
+msgstr "Además, esa configuración usa los valores que trae OJS por defecto, por lo que la protección es menor hasta que se corrija el permiso."
+
+msgid "plugins.generic.ojsoneTwoFactor.admin.keyWebRootTitle"
+msgstr "La carpeta de archivos de OJS está dentro del sitio web."
+
+msgid "plugins.generic.ojsoneTwoFactor.admin.keyWebRoot"
+msgstr "La clave de cifrado del plugin, igual que los envíos de la revista, queda en una carpeta que el servidor web podría mostrar. El plugin agregó una protección para servidores Apache, pero lo correcto es mover files_dir fuera de la carpeta pública; consúltelo con quien administra el servidor."

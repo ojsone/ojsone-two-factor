@@ -1,0 +1,558 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: \n"
+"Language: en\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "plugins.generic.ojsoneTwoFactor.displayName"
+msgstr "OJS One · Two-Step Verification"
+
+msgid "plugins.generic.ojsoneTwoFactor.description"
+msgstr "Requires a code from an authenticator app (TOTP) in addition to the password for the roles the site administrator chooses. Includes backup codes, trusted browsers and administrator reset. Applies to every journal in the installation."
+
+msgid "plugins.generic.ojsoneTwoFactor.manage"
+msgstr "Manage"
+
+msgid "plugins.generic.ojsoneTwoFactor.eyebrow"
+msgstr "Two-step verification"
+
+msgid "plugins.generic.ojsoneTwoFactor.signedInAs"
+msgstr "Signed in as {$username}"
+
+msgid "plugins.generic.ojsoneTwoFactor.signOut"
+msgstr "Sign out"
+
+msgid "plugins.generic.ojsoneTwoFactor.blocked"
+msgstr "Complete the two-step verification to continue."
+
+msgid "plugins.generic.ojsoneTwoFactor.tab"
+msgstr "Two-step verification"
+
+msgid "plugins.generic.ojsoneTwoFactor.tab.browsers"
+msgstr "Trusted browsers: {$number}"
+
+msgid "plugins.generic.ojsoneTwoFactor.tab.manage"
+msgstr "Manage verification"
+
+msgid "plugins.generic.ojsoneTwoFactor.verify.title"
+msgstr "Confirm it is you"
+
+msgid "plugins.generic.ojsoneTwoFactor.verify.lead"
+msgstr "Open your authenticator app and enter the 6-digit code it shows for this account."
+
+msgid "plugins.generic.ojsoneTwoFactor.verify.leadBackup"
+msgstr "Enter one of the backup codes you saved when you set up the verification. Each code works only once."
+
+msgid "plugins.generic.ojsoneTwoFactor.verify.codeLabel"
+msgstr "6-digit code"
+
+msgid "plugins.generic.ojsoneTwoFactor.verify.backupLabel"
+msgstr "Backup code"
+
+msgid "plugins.generic.ojsoneTwoFactor.verify.trust"
+msgstr "Don't ask for a code in this browser for {$days} days"
+
+msgid "plugins.generic.ojsoneTwoFactor.verify.submit"
+msgstr "Verify"
+
+msgid "plugins.generic.ojsoneTwoFactor.verify.useBackup"
+msgstr "I don't have my phone: use a backup code"
+
+msgid "plugins.generic.ojsoneTwoFactor.verify.useApp"
+msgstr "Use the code from the app"
+
+msgid "plugins.generic.ojsoneTwoFactor.verify.lost"
+msgstr "If you lost your phone and your backup codes, ask the journal or site administrator to reset your verification."
+
+msgid "plugins.generic.ojsoneTwoFactor.setup.title"
+msgstr "Turn on two-step verification"
+
+msgid "plugins.generic.ojsoneTwoFactor.setup.titleReplace"
+msgstr "Set up your new phone"
+
+msgid "plugins.generic.ojsoneTwoFactor.setup.lead"
+msgstr "Besides your password, you will be asked for a code that changes every 30 seconds on your phone. That way nobody can get into your account with the password alone."
+
+msgid "plugins.generic.ojsoneTwoFactor.setup.leadRequired"
+msgstr "Your role in the journal requires two-step verification. Set it up now to continue; it takes about two minutes."
+
+msgid "plugins.generic.ojsoneTwoFactor.setup.leadReplace"
+msgstr "Scan this code with the new phone. Your current setup keeps working until you confirm the first code."
+
+msgid "plugins.generic.ojsoneTwoFactor.setup.step1"
+msgstr "Install an authenticator app"
+
+msgid "plugins.generic.ojsoneTwoFactor.setup.step1Help"
+msgstr "Any TOTP app works: Google Authenticator, Microsoft Authenticator, Authy, 1Password or one you already use."
+
+msgid "plugins.generic.ojsoneTwoFactor.setup.step2"
+msgstr "Scan the QR code"
+
+msgid "plugins.generic.ojsoneTwoFactor.setup.qrLabel"
+msgstr "QR code for the authenticator app"
+
+msgid "plugins.generic.ojsoneTwoFactor.setup.manual"
+msgstr "If you can't scan it, add the account by hand with these details:"
+
+msgid "plugins.generic.ojsoneTwoFactor.setup.manualAccount"
+msgstr "Account"
+
+msgid "plugins.generic.ojsoneTwoFactor.setup.manualKey"
+msgstr "Key"
+
+msgid "plugins.generic.ojsoneTwoFactor.setup.manualType"
+msgstr "Type"
+
+msgid "plugins.generic.ojsoneTwoFactor.setup.manualTypeValue"
+msgstr "Time-based, 6 digits"
+
+msgid "plugins.generic.ojsoneTwoFactor.setup.step3"
+msgstr "Enter the code the app shows"
+
+msgid "plugins.generic.ojsoneTwoFactor.setup.submit"
+msgstr "Turn on"
+
+msgid "plugins.generic.ojsoneTwoFactor.codes.title"
+msgstr "Save your backup codes"
+
+msgid "plugins.generic.ojsoneTwoFactor.codes.enabled"
+msgstr "Two-step verification is now on."
+
+msgid "plugins.generic.ojsoneTwoFactor.codes.replaced"
+msgstr "Your new phone is set up. The previous one no longer generates valid codes."
+
+msgid "plugins.generic.ojsoneTwoFactor.codes.lead"
+msgstr "If you lose your phone, you can sign in with one of these codes. Each one works only once. This is the only time they are shown."
+
+msgid "plugins.generic.ojsoneTwoFactor.codes.download"
+msgstr "Download .txt"
+
+msgid "plugins.generic.ojsoneTwoFactor.codes.print"
+msgstr "Print"
+
+msgid "plugins.generic.ojsoneTwoFactor.codes.warning"
+msgstr "Keep them away from your phone: in a password manager or printed in a safe place. Whoever has them can stand in for your phone."
+
+msgid "plugins.generic.ojsoneTwoFactor.codes.saved"
+msgstr "I have saved the codes in a safe place"
+
+msgid "plugins.generic.ojsoneTwoFactor.codes.continue"
+msgstr "Continue"
+
+msgid "plugins.generic.ojsoneTwoFactor.codes.fileNote"
+msgstr "Two-step verification backup codes, generated on {$date}. Each code works only once."
+
+msgid "plugins.generic.ojsoneTwoFactor.security.title"
+msgstr "Two-step verification"
+
+msgid "plugins.generic.ojsoneTwoFactor.security.eyebrow"
+msgstr "OJS One · Account security"
+
+msgid "plugins.generic.ojsoneTwoFactor.security.headlineOn"
+msgstr "Your account is protected with two-step verification"
+
+msgid "plugins.generic.ojsoneTwoFactor.security.headlineOff"
+msgstr "Your account is protected only by its password"
+
+msgid "plugins.generic.ojsoneTwoFactor.security.headlineRequired"
+msgstr "Your role requires two-step verification"
+
+msgid "plugins.generic.ojsoneTwoFactor.security.subhead"
+msgstr "When you sign in you are asked for your password and a code from your phone. If someone gets your password, they cannot get in without the phone."
+
+msgid "plugins.generic.ojsoneTwoFactor.security.enable"
+msgstr "Turn on verification"
+
+msgid "plugins.generic.ojsoneTwoFactor.security.impersonating"
+msgstr "You are viewing another user's account. Only that person can change their two-step verification."
+
+msgid "plugins.generic.ojsoneTwoFactor.security.status"
+msgstr "Status"
+
+msgid "plugins.generic.ojsoneTwoFactor.security.statusOn"
+msgstr "On"
+
+msgid "plugins.generic.ojsoneTwoFactor.security.since"
+msgstr "Since {$date}"
+
+msgid "plugins.generic.ojsoneTwoFactor.security.codesLeft"
+msgstr "Backup codes"
+
+msgid "plugins.generic.ojsoneTwoFactor.security.codesLow"
+msgstr "You are running out of codes: generate new ones."
+
+msgid "plugins.generic.ojsoneTwoFactor.security.codesOk"
+msgstr "Available for emergencies"
+
+msgid "plugins.generic.ojsoneTwoFactor.security.browsers"
+msgstr "Trusted browsers"
+
+msgid "plugins.generic.ojsoneTwoFactor.security.browsersDays"
+msgstr "No code asked for {$days} days"
+
+msgid "plugins.generic.ojsoneTwoFactor.security.browsersOff"
+msgstr "Turned off by the administrator"
+
+msgid "plugins.generic.ojsoneTwoFactor.security.manage"
+msgstr "Manage"
+
+msgid "plugins.generic.ojsoneTwoFactor.security.currentCode"
+msgstr "Code from your app"
+
+msgid "plugins.generic.ojsoneTwoFactor.security.regenerate"
+msgstr "Generate new backup codes"
+
+msgid "plugins.generic.ojsoneTwoFactor.security.regenerateHelp"
+msgstr "The previous codes will stop working."
+
+msgid "plugins.generic.ojsoneTwoFactor.security.regenerateSubmit"
+msgstr "Generate codes"
+
+msgid "plugins.generic.ojsoneTwoFactor.security.replace"
+msgstr "Change phone"
+
+msgid "plugins.generic.ojsoneTwoFactor.security.replaceHelp"
+msgstr "Set up the app on a new phone. You will also get new backup codes."
+
+msgid "plugins.generic.ojsoneTwoFactor.security.replaceSubmit"
+msgstr "Set up another phone"
+
+msgid "plugins.generic.ojsoneTwoFactor.security.disable"
+msgstr "Turn off"
+
+msgid "plugins.generic.ojsoneTwoFactor.security.disableHelp"
+msgstr "Your account will be protected only by its password again."
+
+msgid "plugins.generic.ojsoneTwoFactor.security.disableRequired"
+msgstr "Your role requires the verification, so it cannot be turned off. If you changed phones, use \"Change phone\"."
+
+msgid "plugins.generic.ojsoneTwoFactor.security.disableSubmit"
+msgstr "Turn off verification"
+
+msgid "plugins.generic.ojsoneTwoFactor.security.browser"
+msgstr "Browser"
+
+msgid "plugins.generic.ojsoneTwoFactor.security.browserAdded"
+msgstr "Added"
+
+msgid "plugins.generic.ojsoneTwoFactor.security.browserUsed"
+msgstr "Last used"
+
+msgid "plugins.generic.ojsoneTwoFactor.security.browserExpires"
+msgstr "Expires"
+
+msgid "plugins.generic.ojsoneTwoFactor.security.thisBrowser"
+msgstr "This browser"
+
+msgid "plugins.generic.ojsoneTwoFactor.security.revoke"
+msgstr "Remove"
+
+msgid "plugins.generic.ojsoneTwoFactor.security.revokeAll"
+msgstr "Remove all browsers"
+
+msgid "plugins.generic.ojsoneTwoFactor.security.noBrowsers"
+msgstr "There are no trusted browsers. You will be asked for a code every time you sign in."
+
+msgid "plugins.generic.ojsoneTwoFactor.security.activity"
+msgstr "Recent activity"
+
+msgid "plugins.generic.ojsoneTwoFactor.security.byAdmin"
+msgstr "by an administrator"
+
+msgid "plugins.generic.ojsoneTwoFactor.notice.backupUsed"
+msgstr "You signed in with a backup code. You have {$number} left."
+
+msgid "plugins.generic.ojsoneTwoFactor.notice.backupUsedLow"
+msgstr "You signed in with a backup code and have {$number} left. Generate new codes in your profile, \"Two-step verification\" tab."
+
+msgid "plugins.generic.ojsoneTwoFactor.notice.browserRevoked"
+msgstr "The browser is no longer trusted."
+
+msgid "plugins.generic.ojsoneTwoFactor.notice.browsersRevoked"
+msgstr "All trusted browsers were removed."
+
+msgid "plugins.generic.ojsoneTwoFactor.notice.disabled"
+msgstr "Two-step verification is now off."
+
+msgid "plugins.generic.ojsoneTwoFactor.notice.settingsSaved"
+msgstr "The settings were saved."
+
+msgid "plugins.generic.ojsoneTwoFactor.notice.reset"
+msgstr "The verification of {$username} was reset. They will have to set it up again when they sign in."
+
+msgid "plugins.generic.ojsoneTwoFactor.error.invalid"
+msgstr "The code is wrong or was already used. Attempts left before a temporary lock: {$number}."
+
+msgid "plugins.generic.ojsoneTwoFactor.error.locked"
+msgstr "Too many failed attempts. Try again in {$minutes} min."
+
+msgid "plugins.generic.ojsoneTwoFactor.error.unreadable"
+msgstr "Your setup cannot be read because the site's encryption key changed. Ask the administrator to reset your verification."
+
+msgid "plugins.generic.ojsoneTwoFactor.error.setupInvalid"
+msgstr "The code does not match. Check that your phone sets its time automatically and enter the code it shows now."
+
+msgid "plugins.generic.ojsoneTwoFactor.error.confirmInvalid"
+msgstr "The code is wrong. Nothing was changed."
+
+msgid "plugins.generic.ojsoneTwoFactor.error.cannotDisable"
+msgstr "Your role requires two-step verification; it cannot be turned off."
+
+msgid "plugins.generic.ojsoneTwoFactor.error.cannotReset"
+msgstr "You are not allowed to reset that user's verification."
+
+msgid "plugins.generic.ojsoneTwoFactor.forbidden.title"
+msgstr "Access not allowed"
+
+msgid "plugins.generic.ojsoneTwoFactor.forbidden.message"
+msgstr "Your account is not allowed to do this."
+
+msgid "plugins.generic.ojsoneTwoFactor.browser.unknown"
+msgstr "Unknown browser"
+
+msgid "plugins.generic.ojsoneTwoFactor.browser.on"
+msgstr "{$browser} on {$system}"
+
+msgid "plugins.generic.ojsoneTwoFactor.event.enabled"
+msgstr "Verification turned on"
+
+msgid "plugins.generic.ojsoneTwoFactor.event.replaced"
+msgstr "Phone changed"
+
+msgid "plugins.generic.ojsoneTwoFactor.event.disabled"
+msgstr "Verification turned off"
+
+msgid "plugins.generic.ojsoneTwoFactor.event.reset"
+msgstr "Verification reset"
+
+msgid "plugins.generic.ojsoneTwoFactor.event.backup_used"
+msgstr "Signed in with a backup code"
+
+msgid "plugins.generic.ojsoneTwoFactor.event.codes_regenerated"
+msgstr "New backup codes"
+
+msgid "plugins.generic.ojsoneTwoFactor.event.locked"
+msgstr "Temporary lock after failed attempts"
+
+msgid "plugins.generic.ojsoneTwoFactor.event.browser_trusted"
+msgstr "Trusted browser added"
+
+msgid "plugins.generic.ojsoneTwoFactor.event.browser_revoked"
+msgstr "Trusted browser removed"
+
+msgid "plugins.generic.ojsoneTwoFactor.event.browsers_revoked"
+msgstr "All trusted browsers removed"
+
+msgid "plugins.generic.ojsoneTwoFactor.role.1"
+msgstr "Site administrator"
+
+msgid "plugins.generic.ojsoneTwoFactor.role.16"
+msgstr "Journal manager and journal editor"
+
+msgid "plugins.generic.ojsoneTwoFactor.role.17"
+msgstr "Section editor and guest editor"
+
+msgid "plugins.generic.ojsoneTwoFactor.role.4097"
+msgstr "Assistant (copyeditor, layout editor)"
+
+msgid "plugins.generic.ojsoneTwoFactor.role.4096"
+msgstr "Reviewer"
+
+msgid "plugins.generic.ojsoneTwoFactor.role.65536"
+msgstr "Author"
+
+msgid "plugins.generic.ojsoneTwoFactor.admin.title"
+msgstr "Two-step verification administration"
+
+msgid "plugins.generic.ojsoneTwoFactor.admin.eyebrow"
+msgstr "OJS One · Two-step verification"
+
+msgid "plugins.generic.ojsoneTwoFactor.admin.headlineManager"
+msgstr "Reset the verification of your journal's users"
+
+msgid "plugins.generic.ojsoneTwoFactor.admin.headlineNone"
+msgstr "No role requires the verification yet"
+
+msgid "plugins.generic.ojsoneTwoFactor.admin.headlineDone"
+msgstr "All {$number} required users already use the verification"
+
+msgid "plugins.generic.ojsoneTwoFactor.admin.headlinePendingOne"
+msgstr "1 of {$total} required users still has to set up the verification"
+
+msgid "plugins.generic.ojsoneTwoFactor.admin.headlinePending"
+msgstr "{$number} of {$total} required users still have to set up the verification"
+
+msgid "plugins.generic.ojsoneTwoFactor.admin.requiredFor"
+msgstr "Required for: {$roles}. They will be asked to set it up the next time they sign in."
+
+msgid "plugins.generic.ojsoneTwoFactor.admin.requiredForNone"
+msgstr "Users can turn it on voluntarily from their profile."
+
+
+
+msgid "plugins.generic.ojsoneTwoFactor.admin.kpiRequired"
+msgstr "Required users"
+
+msgid "plugins.generic.ojsoneTwoFactor.admin.kpiReady"
+msgstr "With verification"
+
+msgid "plugins.generic.ojsoneTwoFactor.admin.kpiPending"
+msgstr "Not set up"
+
+msgid "plugins.generic.ojsoneTwoFactor.admin.kpiPendingHelp"
+msgstr "They will be asked when they sign in"
+
+msgid "plugins.generic.ojsoneTwoFactor.admin.kpiEnrolled"
+msgstr "Total with verification"
+
+msgid "plugins.generic.ojsoneTwoFactor.admin.settings"
+msgstr "Site settings"
+
+msgid "plugins.generic.ojsoneTwoFactor.admin.roles"
+msgstr "Roles that must use the verification"
+
+msgid "plugins.generic.ojsoneTwoFactor.admin.rolesHelp"
+msgstr "Applies if the user holds the role in any journal. Everyone else can turn it on voluntarily. Reviewers who enter through the invitation link only have to verify if they also hold a selected role."
+
+msgid "plugins.generic.ojsoneTwoFactor.admin.trustedDays"
+msgstr "Trusted browser days"
+
+msgid "plugins.generic.ojsoneTwoFactor.admin.trustedDaysHelp"
+msgstr "For how many days a browser marked as trusted does not ask for the code. 0 turns the option off; maximum {$max}."
+
+msgid "plugins.generic.ojsoneTwoFactor.admin.issuer"
+msgstr "Name in the app"
+
+msgid "plugins.generic.ojsoneTwoFactor.admin.issuerHelp"
+msgstr "Shown in the authenticator app next to the code. If left empty, the site name is used. Changing it does not affect users who already set it up."
+
+msgid "plugins.generic.ojsoneTwoFactor.admin.pendingList"
+msgstr "Required users not set up"
+
+msgid "plugins.generic.ojsoneTwoFactor.admin.pendingListHelp"
+msgstr "Up to 50 active users, by username. They will have to set it up the next time they sign in."
+
+msgid "plugins.generic.ojsoneTwoFactor.admin.lastLogin"
+msgstr "Last sign-in"
+
+msgid "plugins.generic.ojsoneTwoFactor.admin.reset"
+msgstr "Reset a user"
+
+msgid "plugins.generic.ojsoneTwoFactor.admin.resetHelp"
+msgstr "If someone lost their phone and their backup codes, reset their verification: their key, codes and trusted browsers are deleted and their open sessions are closed. First confirm who they are through a channel other than the account's email."
+
+msgid "plugins.generic.ojsoneTwoFactor.admin.resetHelpManager"
+msgstr "You can reset the users of this journal that OJS lets you administer. Their key, codes and trusted browsers are deleted and their open sessions are closed."
+
+msgid "plugins.generic.ojsoneTwoFactor.admin.search"
+msgstr "Search"
+
+msgid "plugins.generic.ojsoneTwoFactor.admin.searchPlaceholder"
+msgstr "Name, username or email"
+
+msgid "plugins.generic.ojsoneTwoFactor.admin.noResults"
+msgstr "No users found."
+
+msgid "plugins.generic.ojsoneTwoFactor.admin.codesLeft"
+msgstr "Backup codes: {$number}"
+
+msgid "plugins.generic.ojsoneTwoFactor.admin.locked"
+msgstr "Locked"
+
+msgid "plugins.generic.ojsoneTwoFactor.admin.statusPending"
+msgstr "Required, not set up"
+
+msgid "plugins.generic.ojsoneTwoFactor.admin.statusOptional"
+msgstr "Off"
+
+msgid "plugins.generic.ojsoneTwoFactor.admin.resetSubmit"
+msgstr "Reset"
+
+msgid "plugins.generic.ojsoneTwoFactor.admin.resetConfirm"
+msgstr "Reset the verification of {$username}? Their sessions will be closed and they will have to set it up again."
+
+msgid "plugins.generic.ojsoneTwoFactor.admin.recovery"
+msgstr "Emergency recovery"
+
+msgid "plugins.generic.ojsoneTwoFactor.admin.recoveryHelp"
+msgstr "If no administrator can sign in, reset a user from the server, in the OJS folder:"
+
+msgid "plugins.generic.ojsoneTwoFactor.admin.recovery.usernamePlaceholder"
+msgstr "username"
+
+msgid "plugins.generic.ojsoneTwoFactor.admin.emergencyHelp"
+msgstr "To suspend the verification for the whole site without disabling the plugin, add this to config.inc.php and remove it when you are done:"
+
+msgid "plugins.generic.ojsoneTwoFactor.admin.remove"
+msgstr "Remove the plugin"
+
+msgid "plugins.generic.ojsoneTwoFactor.admin.removeHelp"
+msgstr "OJS does not delete a plugin's data when the plugin is deleted: it only removes its files. Before deleting it, use this option to delete its three tables (keys, backup codes, trusted browsers and activity), its settings and its encryption key file. The plugin will be turned off and every user will lose their verification; if you turn it on again, everyone will have to set it up again."
+
+msgid "plugins.generic.ojsoneTwoFactor.admin.removeWord"
+msgstr "DELETE"
+
+msgid "plugins.generic.ojsoneTwoFactor.admin.removeWordLabel"
+msgstr "To confirm, type {$word}"
+
+msgid "plugins.generic.ojsoneTwoFactor.admin.removeSubmit"
+msgstr "Delete all plugin data"
+
+msgid "plugins.generic.ojsoneTwoFactor.admin.removeConfirm"
+msgstr "Delete all two-step verification data? This cannot be undone."
+
+msgid "plugins.generic.ojsoneTwoFactor.admin.removeCli"
+msgstr "You can also do it from the server, in the OJS folder:"
+
+msgid "plugins.generic.ojsoneTwoFactor.error.removeWord"
+msgstr "Type {$word} to confirm. Nothing was deleted."
+
+msgid "plugins.generic.ojsoneTwoFactor.notice.dataRemoved"
+msgstr "The two-step verification data was deleted and the plugin was turned off. You can now delete it from the plugin list."
+
+
+
+
+
+
+
+msgid "plugins.generic.ojsoneTwoFactor.backToProfile"
+msgstr "Back to my profile"
+
+msgid "plugins.generic.ojsoneTwoFactor.backToSiteSettings"
+msgstr "Back to site administration"
+
+msgid "plugins.generic.ojsoneTwoFactor.backToSecurity"
+msgstr "Back to my verification"
+
+msgid "plugins.generic.ojsoneTwoFactor.security.currentCodeHelp"
+msgstr "Type the 6-digit code your authenticator app shows now. If you don't have your phone, you can use one of your backup codes. It is asked to confirm it is you before making the change."
+
+msgid "plugins.generic.ojsoneTwoFactor.admin.key"
+msgstr "Encryption key"
+
+msgid "plugins.generic.ojsoneTwoFactor.admin.keyFile"
+msgstr "Generated automatically by the plugin and stored in the OJS files folder: {$path}. Include that folder in your backups (it usually is, since submissions are stored there): without this file, every user would have to set up the verification again."
+
+msgid "plugins.generic.ojsoneTwoFactor.admin.keyConfig"
+msgstr "Defined in config.inc.php ([ojsone2fa] encryption_key). If you change it, existing keys are re-encrypted automatically while the previous key is still available."
+
+msgid "plugins.generic.ojsoneTwoFactor.admin.keyDerived"
+msgstr "A key of its own could not be stored; one derived from the OJS configuration is used."
+
+msgid "plugins.generic.ojsoneTwoFactor.admin.keyNoFileTitle"
+msgstr "The plugin could not store its encryption key."
+
+msgid "plugins.generic.ojsoneTwoFactor.admin.keyNoFile"
+msgstr "It tried to create the file {$path}, in the OJS files folder, but has no permission to write there. OJS needs to write to that folder to store submissions, so it is worth checking with whoever manages the server. Meanwhile the verification works with a key derived from the OJS configuration; once the folder is writable, the plugin will create its key and re-encrypt everything by itself."
+
+msgid "plugins.generic.ojsoneTwoFactor.admin.keyNoFileWeak"
+msgstr "Also, that configuration uses the values OJS ships with, so the protection is weaker until the permission is fixed."
+
+msgid "plugins.generic.ojsoneTwoFactor.admin.keyWebRootTitle"
+msgstr "The OJS files folder is inside the website."
+
+msgid "plugins.generic.ojsoneTwoFactor.admin.keyWebRoot"
+msgstr "The plugin's encryption key, like the journal's submissions, is in a folder the web server could serve. The plugin added a protection for Apache servers, but the right fix is to move files_dir out of the public folder; ask whoever manages the server."
