@@ -2,6 +2,8 @@
 
 Two-step verification (TOTP) for Open Journal Systems 3.4, by [OJS One](https://ojsone.com).
 
+> **Free and open source, made by [OJS One](https://ojsone.com/?utm_source=github&utm_medium=readme&utm_content=plugin-2fa).** OJS One also provides hosting, support, upgrades and security for OJS journals. To talk about your journal, visit [ojsone.com](https://ojsone.com/?utm_source=github&utm_medium=readme&utm_content=plugin-2fa).
+
 Users confirm their sign-in with a six-digit code from an authenticator app (Google Authenticator, Microsoft Authenticator, Authy, 1Password, Bitwarden…), or with one of ten single-use backup codes.
 
 ## Features
@@ -62,3 +64,5 @@ GNU GPL v3, with the additional terms in `NOTICE`. Copyright (c) 2026 Tricahue M
 ## En español
 
 Verificación en dos pasos para OJS 3.4: códigos de una aplicación autenticadora o códigos de respaldo, obligatoria para los roles que elija el administrador. Tras cinco códigos incorrectos se bloquea por un tiempo que crece con cada bloqueo, y el usuario recibe un aviso por correo (con la configuración de correo de OJS). Manual de usuario en `docs/`.
+
+**Gratis y de código abierto, hecho por [OJS One](https://ojsone.com/?utm_source=github&utm_medium=readme&utm_content=plugin-2fa).** OJS One también ofrece hosting, soporte, actualizaciones y seguridad para revistas OJS. Para conversar sobre su revista, visite [ojsone.com](https://ojsone.com/?utm_source=github&utm_medium=readme&utm_content=plugin-2fa).
