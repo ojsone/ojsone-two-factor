@@ -566,3 +566,12 @@ msgstr "Data: {$date}\nEndereço IP: {$ip}"
 
 msgid "plugins.generic.ojsoneTwoFactor.lockNotice.advice"
 msgstr "Se foi você, pode ignorar esta mensagem e tentar novamente quando o bloqueio terminar. Se não foi você, alguém conhece a sua senha: altere-a assim que conseguir entrar e avise o administrador da revista."
+
+msgid "plugins.generic.ojsoneTwoFactor.admin.support"
+msgstr "Precisa de ajuda para instalar ou configurar a verificação, ou para recuperar o acesso de um usuário?"
+
+msgid "plugins.generic.ojsoneTwoFactor.admin.supportLink"
+msgstr "Suporte da OJS One"
+
+msgid "plugins.generic.ojsoneTwoFactor.admin.supportUrl"
+msgstr "https://ojsone.com/pt/contacto"

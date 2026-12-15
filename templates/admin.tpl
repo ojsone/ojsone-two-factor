@@ -139,6 +139,7 @@
 	<section class="ojs2fa__section">
 		<p class="ojs2fa__eyebrow">{translate key="plugins.generic.ojsoneTwoFactor.admin.reset"}</p>
 		<p>{if $siteAdmin}{translate key="plugins.generic.ojsoneTwoFactor.admin.resetHelp"}{else}{translate key="plugins.generic.ojsoneTwoFactor.admin.resetHelpManager"}{/if}</p>
+		<p class="ojs2fa__support">{translate key="plugins.generic.ojsoneTwoFactor.admin.support"} <a href="{translate key="plugins.generic.ojsoneTwoFactor.admin.supportUrl"}?utm_source=plugin-2fa&amp;utm_medium=referral&amp;utm_content=support" target="_blank" rel="noopener">{translate key="plugins.generic.ojsoneTwoFactor.admin.supportLink"} →</a></p>
 		<form class="ojs2fa__search" method="get" action="{url page="twofactor" op="admin"}">
 			<label class="pkp_screen_reader" for="ojs2fa-q">{translate key="plugins.generic.ojsoneTwoFactor.admin.search"}</label>
 			<input id="ojs2fa-q" type="search" name="q" value="{$query|escape}" placeholder="{translate key="plugins.generic.ojsoneTwoFactor.admin.searchPlaceholder"}">

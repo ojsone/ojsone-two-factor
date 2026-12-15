@@ -400,6 +400,8 @@
 .ojs2fa__creditLine { margin: 1em 0 0; color: var(--ojs-gray); font-size: .8em; text-align: center; }
 .ojs2fa--tab .ojs2fa__creditLine { text-align: left; }
 .ojs2fa__credit a { color: var(--ojs-orange-dark); }
+.ojs2fa__support { color: var(--ojs-gray-text); font-size: .9em; }
+.ojs2fa__support a { color: var(--ojs-orange-dark); font-weight: 600; }
 
 @media (max-width: 600px) {
 	.ojs2fa__card { padding: 1.25em; }

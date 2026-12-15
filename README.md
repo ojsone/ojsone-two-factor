@@ -24,7 +24,7 @@ Users confirm their sign-in with a six-digit code from an authenticator app (Goo
 
 ## Installation
 
-Download **`ojsoneTwoFactor-1.1.0.zip`** from the [latest release](https://github.com/ojsone/ojsone-two-factor/releases/latest).
+Download **`ojsoneTwoFactor-1.1.1.zip`** from the [latest release](https://github.com/ojsone/ojsone-two-factor/releases/latest).
 
 **From OJS (recommended)**
 
@@ -72,6 +72,10 @@ php plugins/generic/ojsoneTwoFactor/tests/lockoutCheck.php plugins/generic/ojson
 
 Runs against SQLite, without an OJS database: RFC 6238 test vectors, attempt limit, growing locks, one notice per lock and parallel requests.
 
+## Support
+
+The plugin is free. If you need help installing or configuring it, or getting a locked-out user back in, OJS One offers paid support: [ojsone.com/en/contact](https://ojsone.com/en/contact?utm_source=github&utm_medium=readme&utm_content=support).
+
 ## License
 
 GNU GPL v3, with the additional terms in `NOTICE`. Copyright (c) 2026 Tricahue Media Software SpA (OJS One).
@@ -83,3 +87,5 @@ GNU GPL v3, with the additional terms in `NOTICE`. Copyright (c) 2026 Tricahue M
 Verificación en dos pasos para OJS 3.4: códigos de una aplicación autenticadora o códigos de respaldo, obligatoria para los roles que elija el administrador. Tras cinco códigos incorrectos se bloquea por un tiempo que crece con cada bloqueo, y el usuario recibe un aviso por correo (con la configuración de correo de OJS). Manual de usuario en `docs/`.
 
 **Gratis y de código abierto, hecho por [OJS One](https://ojsone.com/?utm_source=github&utm_medium=readme&utm_content=plugin-2fa).** OJS One también ofrece soporte, actualizaciones y seguridad para revistas OJS. Para conversar sobre su revista, visite [ojsone.com](https://ojsone.com/?utm_source=github&utm_medium=readme&utm_content=plugin-2fa).
+
+**Soporte pagado:** si necesita ayuda para instalarlo o configurarlo, o para recuperar el acceso de un usuario, escriba a [ojsone.com/contacto](https://ojsone.com/es/contacto?utm_source=github&utm_medium=readme&utm_content=support).
