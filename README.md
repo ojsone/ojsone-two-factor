@@ -32,7 +32,7 @@ Download **`ojsoneTwoFactor-1.1.0.zip`** from the [latest release](https://githu
 2. Click *Upload A New Plugin*, choose the ZIP and save. OJS installs it and creates its tables.
 3. Find *OJS One · Two-Step Verification* in the list, enable it and open *Manage* to choose the roles that must use it.
 
-The ZIP is about 3.5 MB, because it includes the manuals. If OJS rejects it for its size, raise `upload_max_filesize` and `post_max_size` in PHP, or install it from the server.
+The ZIP is about 3 MB, because it includes the manuals. If OJS rejects it for its size, raise `upload_max_filesize` and `post_max_size` in PHP, or install it from the server.
 
 **From the server**
 
