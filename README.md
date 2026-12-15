@@ -24,8 +24,25 @@ Users confirm their sign-in with a six-digit code from an authenticator app (Goo
 
 ## Installation
 
-1. Copy the `ojsoneTwoFactor` folder to `plugins/generic/`, or install it from the plugin gallery.
-2. As site administrator, enable it in *Administration → Site Settings → Plugins* and open *Manage* to choose the roles that must use it.
+Download **`ojsoneTwoFactor-1.1.0.zip`** from the [latest release](https://github.com/ojsone/ojsone-two-factor/releases/latest).
+
+**From OJS (recommended)**
+
+1. Sign in as site administrator and go to *Administration → Site Settings → Plugins*.
+2. Click *Upload A New Plugin*, choose the ZIP and save. OJS installs it and creates its tables.
+3. Find *OJS One · Two-Step Verification* in the list, enable it and open *Manage* to choose the roles that must use it.
+
+The ZIP is about 3.5 MB, because it includes the manuals. If OJS rejects it for its size, raise `upload_max_filesize` and `post_max_size` in PHP, or install it from the server.
+
+**From the server**
+
+Unzip the release into `plugins/generic/` of your OJS, so that the files end up in `plugins/generic/ojsoneTwoFactor/`, then enable it as in step 3. The folder must be named exactly `ojsoneTwoFactor`: the *Code → Download ZIP* button of this page gives a folder called `ojsone-two-factor-main`, which OJS does not load until you rename it. With git:
+
+```
+git clone https://github.com/ojsone/ojsone-two-factor.git plugins/generic/ojsoneTwoFactor
+```
+
+**Updating**: in the plugin list, open the plugin's row, click *Upgrade* and upload the new release ZIP; or replace the folder on the server. Settings and users' setups are kept.
 
 ## If someone cannot sign in
 
