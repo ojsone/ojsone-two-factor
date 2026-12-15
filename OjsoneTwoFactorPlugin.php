@@ -25,6 +25,7 @@ use PKP\linkAction\request\RedirectAction;
 use PKP\plugins\GenericPlugin;
 use PKP\plugins\Hook;
 use PKP\security\Role;
+use PKP\security\Validation;
 use PKP\session\SessionManager;
 
 class OjsoneTwoFactorPlugin extends GenericPlugin
@@ -39,8 +40,6 @@ class OjsoneTwoFactorPlugin extends GenericPlugin
 
     /** Session variable: id of the user who completed the verification in this session. */
     public const SESSION_VERIFIED = 'ojsone2fa.verified';
-    /** Session variable: id of a user who does not need the verification. */
-    public const SESSION_EXEMPT = 'ojsone2fa.exempt';
     public const SESSION_RETURN = 'ojsone2fa.return';
     public const COOKIE = 'ojsone2fa_trusted';
 
@@ -228,6 +227,43 @@ class OjsoneTwoFactorPlugin extends GenericPlugin
         return $verified === $userId || $verified === (int) $session->getSessionVar('signedInAs');
     }
 
+    /**
+     * Whether the session can be used without asking for anything. Checked
+     * against the database on every request and never remembered in the
+     * session: a session opened before the user set up the verification, or
+     * before their role required it, has to pass it too.
+     */
+    public function isSessionAllowed($session): bool
+    {
+        $userId = (int) $session->getUserId();
+        $personId = $this->personId($session);
+        if (!$this->service()->isEnrolled($personId)) {
+            return !$this->service()->isRequired($personId);
+        }
+        $verified = (int) $session->getSessionVar(self::SESSION_VERIFIED);
+        if (!$verified) {
+            return false;
+        }
+        // The last case is "Sign in as" used twice in a row: OJS only
+        // remembers the second user, not who started.
+        return $verified === $personId
+            || ($personId !== $userId && Validation::getAdministrationLevel($personId, $verified) === Validation::ADMINISTRATION_FULL);
+    }
+
+    /**
+     * The person at the keyboard: the administrator while they use "Sign in
+     * as", otherwise the user of the session. The session variable alone is
+     * not enough; OJS must allow that administrator to act as that user.
+     */
+    private function personId($session): int
+    {
+        $userId = (int) $session->getUserId();
+        $administratorId = (int) $session->getSessionVar('signedInAs');
+        return $administratorId && Validation::getAdministrationLevel($userId, $administratorId) === Validation::ADMINISTRATION_FULL
+            ? $administratorId
+            : $userId;
+    }
+
     public function markVerified($session, int $userId): void
     {
         SessionManager::getManager()->regenerateSessionId();
@@ -250,29 +286,19 @@ class OjsoneTwoFactorPlugin extends GenericPlugin
         $session = $request->getSession();
         $userId = (int) $session->getUserId();
         if (!$userId) {
-            if ($session->getSessionVar(self::SESSION_VERIFIED) || $session->getSessionVar(self::SESSION_EXEMPT)) {
+            if ($session->getSessionVar(self::SESSION_VERIFIED)) {
                 $session->unsetSessionVar(self::SESSION_VERIFIED);
-                $session->unsetSessionVar(self::SESSION_EXEMPT);
             }
             return false;
         }
-        if ($this->isSessionVerified($session) || (int) $session->getSessionVar(self::SESSION_EXEMPT) === $userId) {
-            return false;
-        }
-        // "Sign in as" can only be reached by an administrator who already
-        // passed this check, so the session is still theirs.
-        if ((int) $session->getSessionVar('signedInAs')) {
+        if ($this->isSessionAllowed($session)) {
             return false;
         }
 
         $service = $this->service();
         $enrolled = $service->isEnrolled($userId);
-        if (!$enrolled) {
-            if (!$service->isRequired($userId)) {
-                $session->setSessionVar(self::SESSION_EXEMPT, $userId);
-                return false;
-            }
-        } elseif ($service->isTrustedBrowser($userId, (string) ($_COOKIE[self::COOKIE] ?? ''))) {
+        $impersonating = (bool) (int) $session->getSessionVar('signedInAs');
+        if ($enrolled && !$impersonating && $service->isTrustedBrowser($userId, (string) ($_COOKIE[self::COOKIE] ?? ''))) {
             $this->markVerified($session, $userId);
             return false;
         }
@@ -290,6 +316,10 @@ class OjsoneTwoFactorPlugin extends GenericPlugin
             $op = (string) $router->getRequestedOp($request);
             if (array_key_exists($page, self::OPEN_PAGES) && (self::OPEN_PAGES[$page] === null || in_array($op, self::OPEN_PAGES[$page], true))) {
                 return false;
+            }
+            if ($impersonating) {
+                // The administrator has to verify as themselves first.
+                $request->redirectUrl($request->getDispatcher()->url($request, Application::ROUTE_PAGE, null, 'login', 'signOutAsUser'));
             }
             if ($request->getRequestMethod() === 'GET') {
                 $session->setSessionVar(self::SESSION_RETURN, $request->getCompleteUrl());

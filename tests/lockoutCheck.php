@@ -4,6 +4,12 @@
 // parallel requests. Needs PHP 8 with pdo_sqlite and pcntl.
 // Run from the OJS folder: php plugins/generic/ojsoneTwoFactor/tests/lockoutCheck.php plugins/generic/ojsoneTwoFactor .
 
+// Command line only: nothing here should run if the web server can reach this file.
+if (PHP_SAPI !== 'cli') {
+    http_response_code(404);
+    exit;
+}
+
 [$self, $pluginDir, $ojsDir] = $argv;
 require $ojsDir . '/lib/pkp/lib/vendor/autoload.php';
 

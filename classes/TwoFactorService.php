@@ -102,11 +102,15 @@ class TwoFactorService
 
     /**
      * Store a confirmed secret and new backup codes. Replaces any previous
-     * configuration and forgets the browsers trusted with it.
+     * configuration, forgets the browsers trusted with it and closes the
+     * user's other sessions: any of them could have been opened by someone
+     * who only had the password or the previous key.
+     *
+     * @param string $keepSessionId the session where the user is setting it up
      *
      * @return string[]|null the backup codes to show once, or null if $code is wrong
      */
-    public function enroll(int $userId, string $secret, string $code, string $ip = ''): ?array
+    public function enroll(int $userId, string $secret, string $code, string $ip = '', string $keepSessionId = ''): ?array
     {
         $step = Totp::verify($secret, $code);
         if ($step === null) {
@@ -115,7 +119,7 @@ class TwoFactorService
         $replacing = $this->isEnrolled($userId);
         $codes = BackupCodes::generate();
         $now = self::now();
-        DB::transaction(function () use ($userId, $secret, $step, $codes, $now) {
+        DB::transaction(function () use ($userId, $secret, $step, $codes, $now, $keepSessionId) {
             DB::table('ojsone_2fa_accounts')->where('user_id', $userId)->delete();
             DB::table('ojsone_2fa_accounts')->insert([
                 'user_id' => $userId,
@@ -129,6 +133,9 @@ class TwoFactorService
                 'last_verified_at' => $now,
             ]);
             DB::table('ojsone_2fa_trusted_browsers')->where('user_id', $userId)->delete();
+            if ($keepSessionId !== '') {
+                DB::table('sessions')->where('user_id', $userId)->where('session_id', '!=', $keepSessionId)->delete();
+            }
         });
         $this->log($userId, $replacing ? 'replaced' : 'enabled', $userId, $ip);
         return $codes;
@@ -271,17 +278,13 @@ class TwoFactorService
      * 'reset' when an administrator does; a reset also closes the user's open
      * sessions, in case the phone was lost or stolen.
      */
-    public function remove(int $userId, ?int $actorId, string $event, string $ip = '', ?string $keepSessionId = null): void
+    public function remove(int $userId, ?int $actorId, string $event, string $ip = ''): void
     {
-        DB::transaction(function () use ($userId, $event, $keepSessionId) {
+        DB::transaction(function () use ($userId, $event) {
             DB::table('ojsone_2fa_accounts')->where('user_id', $userId)->delete();
             DB::table('ojsone_2fa_trusted_browsers')->where('user_id', $userId)->delete();
             if ($event === 'reset') {
-                $sessions = DB::table('sessions')->where('user_id', $userId);
-                if ($keepSessionId !== null) {
-                    $sessions->where('session_id', '!=', $keepSessionId);
-                }
-                $sessions->delete();
+                DB::table('sessions')->where('user_id', $userId)->delete();
             }
         });
         $this->log($userId, $event, $actorId, $ip);
@@ -297,7 +300,7 @@ class TwoFactorService
             'label' => mb_substr($label, 0, 255),
             'created_at' => self::now(),
             'expires_at' => self::now(time() + $this->trustedDays * 86400),
-        ]);
+        ], 'browser_id');
         $this->log($userId, 'browser_trusted', $userId, $ip);
         return $id . '.' . $token;
     }

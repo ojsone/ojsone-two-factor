@@ -17,6 +17,12 @@
  *   php plugins/generic/ojsoneTwoFactor/tools/resetTwoFactor.php --remove-all-data [--yes]
  */
 
+// Command line only: nothing here should run if the web server can reach this file.
+if (PHP_SAPI !== 'cli') {
+    http_response_code(404);
+    exit;
+}
+
 require dirname(__FILE__, 5) . '/tools/bootstrap.php';
 
 use APP\facades\Repo;

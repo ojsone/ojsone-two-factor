@@ -11,6 +11,7 @@ Users confirm their sign-in with a six-digit code from an authenticator app (Goo
 - Required for the roles the site administrator chooses (by default: site administrators, journal managers and section editors); optional for everyone else.
 - Setup with a QR code, ten backup codes shown once, and an optional "trust this browser" for up to 90 days.
 - Five attempts, then a lock that grows with each new lock (15 min, 30 min, 1 h… up to one day). The user is told by email, through the [email] settings of `config.inc.php`, once per lock.
+- Checked on every request: sessions opened before the user set up the verification, or before their role required it, have to pass it too. Setting it up or replacing the app closes the user's other sessions.
 - Self-service page: replace the app, regenerate backup codes, revoke trusted browsers, see recent activity.
 - Administration page: who still has to set it up, reset a user's verification (site administrators for anyone, journal managers for the users of their journal).
 - Secrets encrypted with libsodium; the key is kept outside the database. Backup codes are stored with `password_hash`.
@@ -24,7 +25,7 @@ Users confirm their sign-in with a six-digit code from an authenticator app (Goo
 
 ## Installation
 
-Download **`ojsoneTwoFactor-1.1.1.zip`** from the [latest release](https://github.com/ojsone/ojsone-two-factor/releases/latest).
+Download **`ojsoneTwoFactor-1.1.2.zip`** from the [latest release](https://github.com/ojsone/ojsone-two-factor/releases/latest).
 
 **From OJS (recommended)**
 
@@ -44,9 +45,15 @@ git clone https://github.com/ojsone/ojsone-two-factor.git plugins/generic/ojsone
 
 **Updating**: in the plugin list, open the plugin's row, click *Upgrade* and upload the new release ZIP; or replace the folder on the server. Settings and users' setups are kept.
 
+## What it does not cover
+
+- API keys: requests that use an OJS API key are not asked for a code. Delete a user's API key if their account was compromised.
+- *Sign in as*: administrators and managers who passed their own verification are not asked for the other user's code.
+- Until a user sets it up, whoever knows the password can do it first. Ask users to set it up soon after enabling the plugin; the administration page shows who is pending.
+
 ## If someone cannot sign in
 
-- From the website: a site administrator or journal manager resets the user's verification on the administration page.
+- From the website: a site administrator or journal manager resets the user's verification on the administration page. Nobody can reset their own there; the security page does it with a current code.
 - From the server, in the OJS folder:
 
   ```
@@ -64,7 +71,23 @@ git clone https://github.com/ojsone/ojsone-two-factor.git plugins/generic/ojsone
 
 OJS does not delete a plugin's tables when the plugin is deleted. Use *Remove all data* on the administration page, or `tools/resetTwoFactor.php --remove-all-data`, before deleting it.
 
+## Data
+
+The plugin does not send data to any external service; the lock notice goes through the email server configured in OJS. Its screens include links to ojsone.com, which only open if the user clicks them.
+
+It stores, in three tables of the OJS database: the encrypted key, the hashes of the backup codes, the trusted browsers (hash of a random token, browser and system name, dates), and an activity log with the date and IP address of each event. The log is kept until the user is deleted or *Remove all data* is used. The encryption key is a file in `files_dir`, which must be included in the backups.
+
+## Third-party code
+
+`classes/Security/QrCode.php` follows the structure of the [QR Code generator library](https://www.nayuki.io/page/qr-code-generator-library) by Project Nayuki (MIT License; full text in `NOTICE`). There are no other bundled libraries.
+
+## Reporting a security problem
+
+Please do not open a public issue. Use *Security → Report a vulnerability* in this repository.
+
 ## Tests
+
+The tests are in the repository, not in the release package.
 
 ```
 php plugins/generic/ojsoneTwoFactor/tests/lockoutCheck.php plugins/generic/ojsoneTwoFactor .

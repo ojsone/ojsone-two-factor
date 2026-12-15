@@ -59,6 +59,9 @@ class TwoFactorHandler extends \APP\handler\Handler
     {
         $user = $request->getUser();
         $session = $request->getSession();
+        if ((int) $session->getSessionVar('signedInAs')) {
+            return $this->forbidden($request);
+        }
         if ($this->plugin->isSessionVerified($session)) {
             return $this->redirectAfterVerification($request);
         }
@@ -73,6 +76,9 @@ class TwoFactorHandler extends \APP\handler\Handler
         $this->requirePost($request);
         $user = $request->getUser();
         $session = $request->getSession();
+        if ((int) $session->getSessionVar('signedInAs')) {
+            return $this->forbidden($request);
+        }
         if ($this->plugin->isSessionVerified($session)) {
             return $this->redirectAfterVerification($request);
         }
@@ -153,13 +159,12 @@ class TwoFactorHandler extends \APP\handler\Handler
         if (($enrolled && !$replacing) || $secret === null) {
             return $request->redirect(null, 'twofactor', 'setup');
         }
-        $codes = $this->service->enroll((int) $user->getId(), $secret, (string) $request->getUserVar('code'), (string) $request->getRemoteAddr());
+        $codes = $this->service->enroll((int) $user->getId(), $secret, (string) $request->getUserVar('code'), (string) $request->getRemoteAddr(), session_id());
         if ($codes === null) {
             return $this->renderSetup($request, $secret, $replacing, __('plugins.generic.ojsoneTwoFactor.error.setupInvalid'));
         }
         $session->unsetSessionVar(self::SESSION_PENDING_SECRET);
         $session->unsetSessionVar(self::SESSION_REPLACE);
-        $session->unsetSessionVar(OjsoneTwoFactorPlugin::SESSION_EXEMPT);
         $this->plugin->markVerified($session, (int) $user->getId());
         $this->clearTrustCookie($request);
         $this->flashCodes($request, $codes, $replacing ? 'replaced' : 'enabled');
@@ -315,7 +320,7 @@ class TwoFactorHandler extends \APP\handler\Handler
         }
         $this->service->remove($userId, $userId, 'disabled', $ip);
         $this->clearTrustCookie($request);
-        $session->setSessionVar(OjsoneTwoFactorPlugin::SESSION_EXEMPT, $userId);
+        $session->unsetSessionVar(OjsoneTwoFactorPlugin::SESSION_VERIFIED);
         $this->back($request, 'success', __('plugins.generic.ojsoneTwoFactor.notice.disabled'));
     }
 
@@ -427,8 +432,6 @@ class TwoFactorHandler extends \APP\handler\Handler
         $this->plugin->updateSetting(Application::CONTEXT_SITE, 'requiredRoles', $roles, 'object');
         $this->plugin->updateSetting(Application::CONTEXT_SITE, 'trustedDays', $days, 'int');
         $this->plugin->updateSetting(Application::CONTEXT_SITE, 'issuer', $issuer, 'string');
-        // Exemptions cached in this session were based on the old roles.
-        $request->getSession()->unsetSessionVar(OjsoneTwoFactorPlugin::SESSION_EXEMPT);
         $this->backToAdmin($request, 'success', __('plugins.generic.ojsoneTwoFactor.notice.settingsSaved'));
     }
 
@@ -457,7 +460,7 @@ class TwoFactorHandler extends \APP\handler\Handler
         $this->plugin->removeAllData();
         $this->clearTrustCookie($request);
         $session = $request->getSession();
-        foreach ([OjsoneTwoFactorPlugin::SESSION_VERIFIED, OjsoneTwoFactorPlugin::SESSION_EXEMPT, OjsoneTwoFactorPlugin::SESSION_RETURN, self::SESSION_PENDING_SECRET, self::SESSION_CODES, self::SESSION_REPLACE, self::SESSION_NOTICE] as $name) {
+        foreach ([OjsoneTwoFactorPlugin::SESSION_VERIFIED, OjsoneTwoFactorPlugin::SESSION_RETURN, self::SESSION_PENDING_SECRET, self::SESSION_CODES, self::SESSION_REPLACE, self::SESSION_NOTICE] as $name) {
             $session->unsetSessionVar($name);
         }
         $this->notify($userId, __('plugins.generic.ojsoneTwoFactor.notice.dataRemoved'), PKPNotification::NOTIFICATION_TYPE_SUCCESS);
@@ -478,11 +481,7 @@ class TwoFactorHandler extends \APP\handler\Handler
         if (!$target || !$this->canReset($request, $userId)) {
             return $this->backToAdmin($request, 'error', __('plugins.generic.ojsoneTwoFactor.error.cannotReset'));
         }
-        $self = $userId === (int) $request->getUser()->getId();
-        $this->service->remove($userId, (int) $request->getUser()->getId(), 'reset', (string) $request->getRemoteAddr(), $self ? session_id() : null);
-        if ($self) {
-            $this->clearTrustCookie($request);
-        }
+        $this->service->remove($userId, (int) $request->getUser()->getId(), 'reset', (string) $request->getRemoteAddr());
         $this->backToAdmin($request, 'success', __('plugins.generic.ojsoneTwoFactor.notice.reset', ['username' => $target->getUsername()]), (string) $request->getUserVar('q'));
     }
 
@@ -500,9 +499,16 @@ class TwoFactorHandler extends \APP\handler\Handler
      * Site administrators can reset anyone, including other administrators
      * (the usual case: an administrator lost their phone). Journal managers
      * can reset the users OJS lets them administer in their journal.
+     *
+     * Nobody can reset their own verification here: it would remove it
+     * without asking for a code, so an open session would be enough to take
+     * over the account. The security page does it, with a current code.
      */
     private function canReset($request, int $userId): bool
     {
+        if ($userId === (int) $request->getUser()->getId()) {
+            return false;
+        }
         if (Validation::isSiteAdmin()) {
             return true;
         }
@@ -515,22 +521,12 @@ class TwoFactorHandler extends \APP\handler\Handler
     /** Verified in this session, or not obliged to verify. */
     private function isSessionVerified($request): bool
     {
-        return $this->plugin->isSessionVerified($request->getSession()) || $this->isExempt($request);
-    }
-
-    private function isExempt($request): bool
-    {
-        $session = $request->getSession();
-        $userId = (int) $session->getUserId();
-        return (int) $session->getSessionVar(OjsoneTwoFactorPlugin::SESSION_EXEMPT) === $userId
-            || ((int) $session->getSessionVar('signedInAs') && !$this->service->isEnrolled($userId))
-            || OjsoneTwoFactorPlugin::emergencyDisabled();
+        return OjsoneTwoFactorPlugin::emergencyDisabled() || $this->plugin->isSessionAllowed($request->getSession());
     }
 
     private function redirectToNextStep($request)
     {
-        $session = $request->getSession();
-        if ($this->plugin->isSessionVerified($session) || $this->isExempt($request)) {
+        if ($this->isSessionVerified($request)) {
             return $request->redirect(null, 'twofactor', 'security');
         }
         $enrolled = $this->service->isEnrolled((int) $request->getUser()->getId());
