@@ -556,3 +556,21 @@ msgstr "La carpeta de archivos de OJS está dentro del sitio web."
 
 msgid "plugins.generic.ojsoneTwoFactor.admin.keyWebRoot"
 msgstr "La clave de cifrado del plugin, igual que los envíos de la revista, queda en una carpeta que el servidor web podría mostrar. El plugin agregó una protección para servidores Apache, pero lo correcto es mover files_dir fuera de la carpeta pública; consúltelo con quien administra el servidor."
+
+msgid "plugins.generic.ojsoneTwoFactor.manual"
+msgstr "Manual de usuario (PDF)"
+
+msgid "plugins.generic.ojsoneTwoFactor.lockNotice.subject"
+msgstr "{$site}: verificación en dos pasos bloqueada temporalmente"
+
+msgid "plugins.generic.ojsoneTwoFactor.lockNotice.greeting"
+msgstr "Estimado/a {$username}:"
+
+msgid "plugins.generic.ojsoneTwoFactor.lockNotice.body"
+msgstr "Se ingresaron {$attempts} códigos de verificación incorrectos al iniciar sesión con su cuenta en {$site}. Por seguridad, la verificación en dos pasos quedó bloqueada durante {$minutes} minutos."
+
+msgid "plugins.generic.ojsoneTwoFactor.lockNotice.details"
+msgstr "Fecha: {$date}\nDirección IP: {$ip}"
+
+msgid "plugins.generic.ojsoneTwoFactor.lockNotice.advice"
+msgstr "Si fue usted, puede ignorar este mensaje e intentarlo de nuevo cuando termine el bloqueo. Si no fue usted, alguien conoce su contraseña: cámbiela apenas pueda ingresar y avise al administrador de la revista."

@@ -1,5 +1,12 @@
 <?php
 
+/**
+ * OJS One · Two-step verification
+ * Copyright (c) 2026 Tricahue Media Software SpA (OJS One) <https://ojsone.com>
+ * Distributed under the GNU GPL v3 with additional terms under section 7
+ * (author attribution in the interface). See LICENSE and NOTICE.
+ */
+
 namespace APP\plugins\generic\ojsoneTwoFactor\classes\Security;
 
 /**
@@ -8,7 +15,7 @@ namespace APP\plugins\generic\ojsoneTwoFactor\classes\Security;
  * an SVG, so it needs neither the gd extension nor any external library.
  *
  * The algorithm follows the structure of Project Nayuki's public reference
- * implementation.
+ * implementation (MIT License; see NOTICE).
  */
 final class QrCode
 {

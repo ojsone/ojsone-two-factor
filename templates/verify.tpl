@@ -1,4 +1,10 @@
 {**
+ * OJS One · Two-step verification
+ * Copyright (c) 2026 Tricahue Media Software SpA (OJS One) <https://ojsone.com>
+ * Distributed under the GNU GPL v3 with additional terms under section 7
+ * (author attribution in the interface). See LICENSE and NOTICE.
+ *}
+{**
  * Second step of the sign-in: the code from the app or a backup code.
  *}
 {include file="frontend/components/header.tpl" pageTitleTranslated=$pageTitle}
@@ -56,6 +62,7 @@
 			· <a href="{$signOutUrl|escape}">{translate key="plugins.generic.ojsoneTwoFactor.signOut"}</a>
 		</p>
 	</div>
+	<p class="ojs2fa__creditLine">{include file=$brandCredit}</p>
 </div>
 
 {include file="frontend/components/footer.tpl"}

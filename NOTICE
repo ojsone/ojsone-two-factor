@@ -1,0 +1,83 @@
+OJS One · Two-step verification (plugin for OJS 3.4)
+Copyright (c) 2026 Tricahue Media Software SpA (OJS One) <https://ojsone.com>
+
+This program is free software: you can redistribute it and/or modify it under
+the terms of the GNU General Public License as published by the Free Software
+Foundation, version 3 of the License, with the additional terms below. The
+full text of the license is in the LICENSE file.
+
+This program is distributed in the hope that it will be useful, but WITHOUT
+ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
+FOR A PARTICULAR PURPOSE. See the GNU General Public License for more details.
+
+
+ADDITIONAL TERMS UNDER SECTION 7 OF THE GNU GPL VERSION 3
+=========================================================
+
+These terms apply to this program and to every copy or modified version of it
+that is conveyed. Under section 7, they are part of the license: whoever does
+not comply with them is not complying with the GPL.
+
+1. Author attribution (section 7(b)).
+
+   The user interface of this program displays the author attribution
+
+       OJS One · ojsone.com
+
+   with a working link to https://ojsone.com. It is defined in
+   templates/credit.tpl and is part of the Appropriate Legal Notices of this
+   program (sections 0 and 5(d)).
+
+   Anyone who conveys this program or a work based on it must preserve that
+   attribution, in legible form and with its link to https://ojsone.com, on
+   every screen of the user interface where this version displays it: the
+   sign-in verification, setup, backup codes and message screens, the account
+   security page, the administration page and the profile tab. It may be
+   restyled, translated or moved within the same screen, but not removed,
+   hidden or made illegible. The tracking parameters of the link (utm_*) are
+   not part of this requirement.
+
+2. Modified versions (section 7(c)).
+
+   Modified versions must be marked in reasonable ways as different from the
+   original version, and must not be presented as an official OJS One release.
+   Keeping the attribution in term 1 does not count as such a presentation.
+
+3. Trade names and logos (section 7(e)).
+
+   This license grants no right to use the names "OJS One" or "KÜNU", or the
+   OJS One logo, as trademarks, except to preserve the attribution required
+   by term 1 and to describe the origin of the work truthfully.
+
+If you received this program with further restrictions added by a third
+party, you may remove them as section 7 allows. The terms above are not
+"further restrictions" within the meaning of section 7: they are permitted by
+section 7(b), 7(c) and 7(e).
+
+
+THIRD-PARTY NOTICE
+==================
+
+classes/Security/QrCode.php follows the structure of the QR Code generator
+library by Project Nayuki (https://www.nayuki.io/page/qr-code-generator-library),
+distributed under the MIT License:
+
+    Copyright (c) Project Nayuki. (MIT License)
+
+    Permission is hereby granted, free of charge, to any person obtaining a
+    copy of this software and associated documentation files (the
+    "Software"), to deal in the Software without restriction, including
+    without limitation the rights to use, copy, modify, merge, publish,
+    distribute, sublicense, and/or sell copies of the Software, and to permit
+    persons to whom the Software is furnished to do so, subject to the
+    following conditions:
+
+    - The above copyright notice and this permission notice shall be included
+      in all copies or substantial portions of the Software.
+    - The Software is provided "as is", without warranty of any kind, express
+      or implied, including but not limited to the warranties of
+      merchantability, fitness for a particular purpose and noninfringement.
+      In no event shall the authors or copyright holders be liable for any
+      claim, damages or other liability, whether in an action of contract,
+      tort or otherwise, arising from, out of or in connection with the
+      Software or the use or other dealings in the Software.

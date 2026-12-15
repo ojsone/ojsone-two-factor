@@ -1,4 +1,10 @@
 {**
+ * OJS One · Two-step verification
+ * Copyright (c) 2026 Tricahue Media Software SpA (OJS One) <https://ojsone.com>
+ * Distributed under the GNU GPL v3 with additional terms under section 7
+ * (author attribution in the interface). See LICENSE and NOTICE.
+ *}
+{**
  * The ten backup codes, shown only once.
  *}
 {include file="frontend/components/header.tpl" pageTitleTranslated=$pageTitle}
@@ -35,6 +41,7 @@
 			<a class="ojs2fa__button" href="{$continueUrl|escape}" data-ojs2fa-continue aria-disabled="true">{translate key="plugins.generic.ojsoneTwoFactor.codes.continue"}</a>
 		</div>
 	</div>
+	<p class="ojs2fa__creditLine">{include file=$brandCredit}</p>
 </div>
 
 <script>

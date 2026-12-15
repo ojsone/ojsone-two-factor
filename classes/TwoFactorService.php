@@ -1,5 +1,12 @@
 <?php
 
+/**
+ * OJS One · Two-step verification
+ * Copyright (c) 2026 Tricahue Media Software SpA (OJS One) <https://ojsone.com>
+ * Distributed under the GNU GPL v3 with additional terms under section 7
+ * (author attribution in the interface). See LICENSE and NOTICE.
+ */
+
 namespace APP\plugins\generic\ojsoneTwoFactor\classes;
 
 use APP\plugins\generic\ojsoneTwoFactor\classes\Security\BackupCodes;
@@ -15,7 +22,10 @@ use Illuminate\Support\Facades\DB;
 class TwoFactorService
 {
     public const MAX_ATTEMPTS = 5;
+    /** First lock; each further lock since the last success (within a day) doubles it. */
     public const LOCK_MINUTES = 15;
+    /** Longest lock: one day. */
+    public const MAX_LOCK_MINUTES = 1440;
     public const LOW_BACKUP_CODES = 3;
     public const MAX_TRUSTED_DAYS = 90;
 
@@ -28,12 +38,21 @@ class TwoFactorService
     /** @var int[] */
     private array $requiredRoles;
     private int $trustedDays;
+    /** @var callable(int $userId, int $lockedUntil, string $ip): void|null */
+    private $onLock = null;
 
     public function __construct(Crypto $crypto, array $requiredRoles, int $trustedDays)
     {
         $this->crypto = $crypto;
         $this->requiredRoles = array_values(array_unique(array_map('intval', $requiredRoles)));
         $this->trustedDays = max(0, min(self::MAX_TRUSTED_DAYS, $trustedDays));
+    }
+
+    /** Called once each time an account gets locked, with the user, the end of the lock and the IP address. */
+    public function onLock(?callable $callback): self
+    {
+        $this->onLock = $callback;
+        return $this;
     }
 
     public function crypto(): Crypto
@@ -139,6 +158,20 @@ class TwoFactorService
             DB::table('ojsone_2fa_accounts')->where('user_id', $userId)->update(['secret_encrypted' => $this->crypto->encrypt($secret)]);
         }
 
+        // Take one of the allowed attempts before checking the code. The
+        // database increments the counter, and only while the account is not
+        // locked and has attempts left, so requests sent at the same time
+        // cannot check more than MAX_ATTEMPTS codes between two locks.
+        $now = self::now();
+        $reserved = DB::table('ojsone_2fa_accounts')
+            ->where('user_id', $userId)
+            ->where('failed_attempts', '<', self::MAX_ATTEMPTS)
+            ->where(fn($query) => $query->whereNull('locked_until')->orWhere('locked_until', '<=', $now))
+            ->increment('failed_attempts');
+        if (!$reserved) {
+            return $this->lock($userId, $account, $ip);
+        }
+
         $input = trim($input);
         $digits = preg_replace('/\s+/', '', $input);
         if (preg_match('/^\d{' . Totp::DIGITS . '}$/', $digits)) {
@@ -169,15 +202,56 @@ class TwoFactorService
             }
         }
 
-        $failed = (int) $account['failed_attempts'] + 1;
+        $failed = (int) DB::table('ojsone_2fa_accounts')->where('user_id', $userId)->value('failed_attempts');
         if ($failed >= self::MAX_ATTEMPTS) {
-            $until = time() + self::LOCK_MINUTES * 60;
-            DB::table('ojsone_2fa_accounts')->where('user_id', $userId)->update(['failed_attempts' => 0, 'locked_until' => self::now($until)]);
+            return $this->lock($userId, $account, $ip);
+        }
+        return ['ok' => false, 'error' => 'invalid', 'attemptsLeft' => self::MAX_ATTEMPTS - $failed];
+    }
+
+    /**
+     * Lock the account once its attempts are used up. Of several requests
+     * that get here at the same time, only the one whose update changes the
+     * row sets the lock and records it; the others report that lock.
+     */
+    private function lock(int $userId, array $account, string $ip): array
+    {
+        $until = time() + $this->lockMinutes($userId, $account['last_verified_at'] ?? null) * 60;
+        $locked = DB::table('ojsone_2fa_accounts')
+            ->where('user_id', $userId)
+            ->where('failed_attempts', '>=', self::MAX_ATTEMPTS)
+            ->update(['failed_attempts' => 0, 'locked_until' => self::now($until)]);
+        if ($locked) {
             $this->log($userId, 'locked', null, $ip);
+            if ($this->onLock !== null) {
+                // A notice that cannot be sent must not undo or hide the lock.
+                try {
+                    ($this->onLock)($userId, $until, $ip);
+                } catch (\Throwable $e) {
+                    error_log('ojsoneTwoFactor: lock notice not sent: ' . $e->getMessage());
+                }
+            }
             return ['ok' => false, 'error' => 'locked', 'lockedUntil' => $until];
         }
-        DB::table('ojsone_2fa_accounts')->where('user_id', $userId)->update(['failed_attempts' => $failed]);
-        return ['ok' => false, 'error' => 'invalid', 'attemptsLeft' => self::MAX_ATTEMPTS - $failed];
+        $current = DB::table('ojsone_2fa_accounts')->where('user_id', $userId)->value('locked_until');
+        $currentUntil = $current ? strtotime((string) $current) : 0;
+        return ['ok' => false, 'error' => 'locked', 'lockedUntil' => max($currentUntil, time() + 60)];
+    }
+
+    /**
+     * Length of the next lock: LOCK_MINUTES, doubled for every lock in the
+     * last day since the last successful verification, up to MAX_LOCK_MINUTES.
+     * Five attempts per lock then allow some forty guesses a day at most.
+     */
+    public function lockMinutes(int $userId, ?string $lastVerifiedAt): int
+    {
+        $since = max(time() - 86400, $lastVerifiedAt ? (int) strtotime($lastVerifiedAt) : 0);
+        $previous = DB::table('ojsone_2fa_events')
+            ->where('user_id', $userId)
+            ->where('event', 'locked')
+            ->where('created_at', '>', self::now($since))
+            ->count();
+        return (int) min(self::MAX_LOCK_MINUTES, self::LOCK_MINUTES * (2 ** min($previous, 10)));
     }
 
     /** @return string[] the new codes, to show once */

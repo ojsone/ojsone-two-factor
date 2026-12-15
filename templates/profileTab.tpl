@@ -1,4 +1,10 @@
 {**
+ * OJS One · Two-step verification
+ * Copyright (c) 2026 Tricahue Media Software SpA (OJS One) <https://ojsone.com>
+ * Distributed under the GNU GPL v3 with additional terms under section 7
+ * (author attribution in the interface). See LICENSE and NOTICE.
+ *}
+{**
  * Tab added to the user profile.
  *}
 <link rel="stylesheet" href="{$cssUrl|escape}">
@@ -25,5 +31,6 @@
 			<p>{translate key="plugins.generic.ojsoneTwoFactor.security.subhead"}</p>
 			<a class="ojs2fa__button" href="{$setupUrl|escape}">{translate key="plugins.generic.ojsoneTwoFactor.security.enable"}</a>
 		{/if}
+		<p class="ojs2fa__creditLine">{include file=$brandCredit}</p>
 	</div>
 </div>

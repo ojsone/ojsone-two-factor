@@ -1,13 +1,24 @@
 <?php
 
+/**
+ * OJS One · Two-step verification
+ * Copyright (c) 2026 Tricahue Media Software SpA (OJS One) <https://ojsone.com>
+ * Distributed under the GNU GPL v3 with additional terms under section 7
+ * (author attribution in the interface). See LICENSE and NOTICE.
+ */
+
 namespace APP\plugins\generic\ojsoneTwoFactor;
 
 use APP\core\Application;
+use APP\facades\Repo;
+use Illuminate\Support\Facades\Mail;
+use PKP\mail\Mailable;
 use APP\plugins\generic\ojsoneTwoFactor\classes\Migration\TwoFactorSchemaMigration;
 use APP\plugins\generic\ojsoneTwoFactor\classes\Security\Crypto;
 use APP\plugins\generic\ojsoneTwoFactor\classes\TwoFactorService;
 use PKP\config\Config;
 use PKP\core\APIRouter;
+use PKP\core\PKPComponentRouter;
 use PKP\core\PKPPageRouter;
 use PKP\linkAction\LinkAction;
 use PKP\linkAction\request\RedirectAction;
@@ -157,7 +168,43 @@ class OjsoneTwoFactorPlugin extends GenericPlugin
 
     public function service(): TwoFactorService
     {
-        return $this->service ??= new TwoFactorService(Crypto::fromConfig(), $this->requiredRoles(), $this->trustedDays());
+        return $this->service ??= (new TwoFactorService(Crypto::fromConfig(), $this->requiredRoles(), $this->trustedDays()))
+            ->onLock([$this, 'sendLockNotice']);
+    }
+
+    /**
+     * Tell the user by email that their verification was locked after too
+     * many wrong codes: whoever typed them already knew the password. Sent
+     * like the other OJS emails, with the [email] settings of config.inc.php
+     * and the site's contact as sender; once per lock.
+     */
+    public function sendLockNotice(int $userId, int $lockedUntil, string $ip): void
+    {
+        $user = Repo::user()->get($userId, true);
+        $site = Application::get()->getRequest()->getSite();
+        if (!$user || $user->getDisabled() || !$user->getEmail() || !$site || !$site->getLocalizedContactEmail()) {
+            return;
+        }
+        $siteName = trim((string) $site->getLocalizedTitle()) ?: 'OJS';
+        $escape = static fn(string $text): string => htmlspecialchars($text, ENT_QUOTES, 'UTF-8');
+        $params = [
+            'site' => $siteName,
+            'username' => $user->getUsername(),
+            'attempts' => TwoFactorService::MAX_ATTEMPTS,
+            'minutes' => max(1, (int) ceil(($lockedUntil - time()) / 60)),
+            'date' => date('Y-m-d H:i'),
+            'ip' => $ip !== '' ? $ip : '—',
+        ];
+        $body = implode('', array_map(
+            static fn(string $key) => '<p>' . nl2br($escape(__('plugins.generic.ojsoneTwoFactor.lockNotice.' . $key, $params))) . '</p>',
+            ['greeting', 'body', 'details', 'advice']
+        ));
+        $mailable = (new Mailable())
+            ->to($user->getEmail(), $user->getFullName())
+            ->from($site->getLocalizedContactEmail(), $site->getLocalizedContactName())
+            ->subject(__('plugins.generic.ojsoneTwoFactor.lockNotice.subject', $params))
+            ->body($body);
+        Mail::send($mailable);
     }
 
     // Enforcement
@@ -231,6 +278,13 @@ class OjsoneTwoFactorPlugin extends GenericPlugin
         }
 
         $router = $request->getRouter();
+        // The theme's stylesheets are compiled and served through a component
+        // request; without them the verification page loses the theme.
+        if ($router instanceof PKPComponentRouter
+            && $router->getRequestedComponent($request) === 'page.PageHandler'
+            && $router->getRequestedOp($request) === 'css') {
+            return false;
+        }
         if ($router instanceof PKPPageRouter) {
             $page = (string) $router->getRequestedPage($request);
             $op = (string) $router->getRequestedOp($request);

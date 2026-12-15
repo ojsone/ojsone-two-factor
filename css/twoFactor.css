@@ -1,10 +1,16 @@
+/*
+ * OJS One · Two-step verification
+ * Copyright (c) 2026 Tricahue Media Software SpA (OJS One) <https://ojsone.com>
+ * Distributed under the GNU GPL v3 with additional terms under section 7
+ * (author attribution in the interface). See LICENSE and NOTICE.
+ */
 /**
  * OJS One · Two-step verification.
  *
- * All pages follow the OJS One brand: Arial, ivory, black and orange used
- * sparingly, no gradients or shadows. Panel pages (.ojs2fa--back) use the
- * black masthead; sign-in pages (.ojs2fa--front) show a card with a black
- * OJS One band inside the journal's page.
+ * All pages follow ojsone.com: light surfaces (white on ivory), ink text,
+ * orange used sparingly, no gradients or shadows. Panel pages (.ojs2fa--back)
+ * open with a white masthead; sign-in pages (.ojs2fa--front) show a card with
+ * the OJS One header inside the journal's page.
  */
 .ojs2fa {
 	--ojs-orange: #BD4B29;
@@ -117,11 +123,12 @@
 .ojs2fa__alert {
 	margin: 0 0 1.25em;
 	padding: .8em 1em;
-	border-left: 4px solid var(--ojs-gray);
+	border: 1px solid var(--ojs-line);
+	border-radius: 10px;
 	background: var(--ojs-white);
 }
-.ojs2fa__alert--error { border-left-color: var(--ojs-error); color: var(--ojs-error); }
-.ojs2fa__alert--success { border-left-color: var(--ojs-orange); }
+.ojs2fa__alert--error { border-color: #E9C6BC; background: #FBF3F0; color: var(--ojs-error); }
+.ojs2fa__alert--success { border-color: #E8D3CB; background: #FCF7F4; }
 .ojs2fa__warning { color: var(--ojs-error); font-weight: 700; }
 
 /* Sign-in pages (OJS One card inside the journal theme) */
@@ -136,6 +143,8 @@
 	margin: 0 auto;
 	padding: 2em;
 	border: 1px solid var(--ojs-line);
+	border-radius: 12px;
+	overflow: hidden;
 	background: var(--ojs-white);
 }
 .ojs2fa__card--wide { max-width: 46em; }
@@ -146,10 +155,11 @@
 	align-items: center;
 	gap: .5em 1em;
 	margin: -2em -2em 1.75em;
-	padding: 1em 2em;
-	background: var(--ojs-black);
+	padding: 1.1em 2em;
+	border-bottom: 1px solid var(--ojs-line);
+	background: var(--ojs-white);
 }
-.ojs2fa__cardHead .ojs2fa__logo { margin: 0; font-size: 1.15em; }
+.ojs2fa__cardHead .ojs2fa__logo { margin: 0; font-size: 1em; }
 .ojs2fa__cardTag {
 	color: var(--ojs-orange);
 	font-size: .7em;
@@ -208,8 +218,8 @@
 	gap: .5em 1.5em;
 	margin: 0 0 1.25em;
 	padding: 1.25em 1.25em 1.25em 2.5em;
+	border-radius: 12px;
 	background: var(--ojs-ivory);
-	border-left: 4px solid var(--ojs-orange);
 }
 .ojs2fa__codes code { font-family: "Courier New", Courier, monospace; font-size: 1.15em; font-weight: 700; letter-spacing: .08em; background: none; }
 .ojs2fa__actions { display: flex; flex-wrap: wrap; gap: .75em; margin: 0 0 1em; }
@@ -228,15 +238,49 @@
 .ojs2fa__masthead {
 	margin: 0 0 1.5em;
 	padding: 1.75em 2em;
-	background: var(--ojs-black);
-	color: var(--ojs-white);
+	border: 1px solid var(--ojs-line);
+	border-radius: 12px;
+	background: var(--ojs-white);
+	color: var(--ojs-black);
 }
-.ojs2fa__logo { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 .1em; margin: 0 0 1.25em; font-size: 1.35em; font-weight: 700; line-height: 1; }
-.ojs2fa__logoOjs { color: var(--ojs-orange); }
-.ojs2fa__logoOne { color: var(--ojs-white); }
-.ojs2fa__logo small { flex-basis: 100%; margin-top: .3em; color: var(--ojs-gray); font-size: .7em; font-weight: 400; }
-.ojs2fa .ojs2fa__masthead h1.ojs2fa__headline { margin: 0 0 .5em; color: var(--ojs-white); font-size: 1.75em; line-height: 1.2; }
-.ojs2fa__subhead { margin: 0 0 1.25em; color: #D6D3CF; max-width: 46em; }
+/* Logo as on ojsone.com: three orange squares (O J S) and "One" in ink. */
+.ojs2fa__logo { display: flex; align-items: center; margin: 0 0 1.25em; font-size: 1.15em; line-height: 1; }
+.ojs2fa .ojs2fa__brand {
+	display: inline-flex;
+	align-items: center;
+	gap: .26em;
+	font-family: Geist, Inter, "Helvetica Neue", Arial, Helvetica, sans-serif;
+	line-height: 1;
+	white-space: nowrap;
+	color: #04273a;
+	text-decoration: none;
+}
+.ojs2fa a.ojs2fa__brand:hover, .ojs2fa a.ojs2fa__brand:focus { color: #04273a; text-decoration: none; }
+.ojs2fa .ojs2fa__brandMark { display: flex; gap: .1em; }
+.ojs2fa .ojs2fa__brandMark i {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 1.5625em;
+	height: 1.5625em;
+	margin: 0;
+	background: var(--ojs-orange);
+	color: var(--ojs-white);
+	font-size: .64em;
+	font-style: normal;
+	font-weight: 600;
+	line-height: 1;
+}
+.ojs2fa .ojs2fa__brand b.ojs2fa__logoOne {
+	height: .735em;
+	color: inherit;
+	font-size: 1.36em;
+	font-weight: 500;
+	letter-spacing: -.02em;
+	line-height: .74;
+}
+.ojs2fa .ojs2fa__masthead h1.ojs2fa__headline { margin: 0 0 .5em; color: var(--ojs-black); font-family: Geist, Inter, "Helvetica Neue", Arial, Helvetica, sans-serif; font-size: 1.75em; font-weight: 500; letter-spacing: -.03em; line-height: 1.15; }
+.ojs2fa__subhead { margin: 0 0 1.25em; color: #5E5A56; max-width: 46em; }
 .ojs2fa__masthead > :last-child { margin-bottom: 0; }
 
 .ojs2fa__kpis {
@@ -247,21 +291,48 @@
 	padding: 0;
 	list-style: none;
 }
-.ojs2fa__kpis li { padding: 1em 1.25em; border-left: 4px solid var(--ojs-black); background: var(--ojs-white); }
-.ojs2fa__kpis li.is-warning { border-left-color: var(--ojs-orange); }
-.ojs2fa__kpiLabel { display: block; color: var(--ojs-gray-text); font-size: .75em; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
-.ojs2fa__kpiValue { display: block; margin: .2em 0; color: var(--ojs-black); font-size: 2em; line-height: 1.1; }
+/* Figures: quiet white cards, sentence-case label, large number. */
+.ojs2fa__kpis li {
+	display: flex;
+	flex-direction: column;
+	gap: .5em;
+	padding: 1.15em 1.35em 1.25em;
+	border: 1px solid var(--ojs-line);
+	border-radius: 12px;
+	background: var(--ojs-white);
+}
+.ojs2fa__kpis--three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 700px) { .ojs2fa__kpis--three { grid-template-columns: 1fr; } }
+.ojs2fa__kpiLabel { display: flex; align-items: center; gap: .5em; color: var(--ojs-gray-text); font-size: .875em; font-weight: 400; }
+.ojs2fa__kpis li.is-warning .ojs2fa__kpiLabel::before {
+	content: "";
+	flex: 0 0 .45em;
+	height: .45em;
+	border-radius: 50%;
+	background: var(--ojs-orange);
+}
+.ojs2fa .ojs2fa__kpiValue {
+	display: block;
+	margin: .35em 0 0;
+	color: var(--ojs-black);
+	font-family: Geist, Inter, "Helvetica Neue", Arial, Helvetica, sans-serif;
+	font-size: 2.6em;
+	font-weight: 500;
+	letter-spacing: -.04em;
+	line-height: 1;
+	font-variant-numeric: tabular-nums;
+}
 .ojs2fa__kpis li.is-warning .ojs2fa__kpiValue { color: var(--ojs-orange); }
-.ojs2fa__kpiValue small { color: var(--ojs-gray); font-size: 1rem; }
-.ojs2fa__kpiMeta { display: block; color: var(--ojs-gray-text); font-size: .85em; }
+.ojs2fa__kpiValue small { margin-left: .1em; color: var(--ojs-gray); font-size: .45em; font-weight: 400; letter-spacing: 0; }
+.ojs2fa__kpiMeta { display: block; color: var(--ojs-gray-text); font-size: .8em; line-height: 1.4; }
 
 .ojs2fa__section { margin: 0 0 2em; }
 .ojs2fa__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(16em, 1fr)); gap: 1em; }
-.ojs2fa__panel { padding: 1.25em; border-left: 4px solid var(--ojs-orange); background: var(--ojs-white); }
+.ojs2fa__panel { padding: 1.35em; border: 1px solid var(--ojs-line); border-radius: 12px; background: var(--ojs-white); }
 .ojs2fa__panel h2 { margin: 0 0 .5em; font-size: 1.05em; }
 .ojs2fa__panel p { margin: 0 0 1em; }
 .ojs2fa__panel--wide { max-width: 48em; }
-.ojs2fa__panel--danger { border-left-color: var(--ojs-error); }
+.ojs2fa__panel--danger { border-color: #E9C6BC; }
 .ojs2fa__panel--danger input[type="text"] { padding: .45em .6em; border: 1px solid var(--ojs-gray); border-radius: 3px; font: inherit; }
 .ojs2fa__fieldset { margin: 0 0 1.25em; padding: 0; border: 0; }
 .ojs2fa__fieldset legend { margin: 0 0 .35em; padding: 0; font-weight: 700; }
@@ -325,6 +396,10 @@
 }
 .ojs2fa__footer a { color: var(--ojs-orange-dark); }
 .ojs2fa--tab { padding: 1em 0; }
+/* Author attribution (GPLv3 section 7(b), see NOTICE): keep it visible. */
+.ojs2fa__creditLine { margin: 1em 0 0; color: var(--ojs-gray); font-size: .8em; text-align: center; }
+.ojs2fa--tab .ojs2fa__creditLine { text-align: left; }
+.ojs2fa__credit a { color: var(--ojs-orange-dark); }
 
 @media (max-width: 600px) {
 	.ojs2fa__card { padding: 1.25em; }
@@ -341,6 +416,6 @@
 @media print {
 	.ojs2fa__noprint, .ojs2fa__help { display: none !important; }
 	.ojs2fa__card { border: 0; }
-	.ojs2fa__cardHead { margin: 0 0 1em; padding: 0; background: none; }
-	.ojs2fa__cardHead .ojs2fa__logoOne { color: var(--ojs-black); }
+	.ojs2fa__cardHead { margin: 0 0 1em; padding: 0; border: 0; }
+	.ojs2fa .ojs2fa__brandMark i { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 }

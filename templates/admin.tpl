@@ -1,4 +1,10 @@
 {**
+ * OJS One · Two-step verification
+ * Copyright (c) 2026 Tricahue Media Software SpA (OJS One) <https://ojsone.com>
+ * Distributed under the GNU GPL v3 with additional terms under section 7
+ * (author attribution in the interface). See LICENSE and NOTICE.
+ *}
+{**
  * Administration: which roles must use the verification, who is pending,
  * and resetting a user's configuration.
  *}
@@ -8,7 +14,7 @@
 <div class="ojs2fa ojs2fa--back">
 	<p class="ojs2fa__back"><a href="{$backUrl|escape}">← {$backLabel|escape}</a></p>
 	<header class="ojs2fa__masthead">
-		<div class="ojs2fa__logo" aria-label="OJS One"><span class="ojs2fa__logoOjs">OJS</span><span class="ojs2fa__logoOne">One</span><small>By KÜNU Technology</small></div>
+		{include file=$brandLogo}
 		<p class="ojs2fa__eyebrow">{translate key="plugins.generic.ojsoneTwoFactor.admin.eyebrow"}</p>
 		<h1 class="ojs2fa__headline">
 			{if !$siteAdmin}
@@ -48,7 +54,7 @@
 	{/if}
 
 	{if $siteAdmin}
-		<ul class="ojs2fa__kpis">
+		<ul class="ojs2fa__kpis ojs2fa__kpis--three">
 			<li>
 				<span class="ojs2fa__kpiLabel">{translate key="plugins.generic.ojsoneTwoFactor.admin.kpiRequired"}</span>
 				<strong class="ojs2fa__kpiValue">{$summary.required}</strong>
@@ -61,10 +67,6 @@
 				<span class="ojs2fa__kpiLabel">{translate key="plugins.generic.ojsoneTwoFactor.admin.kpiPending"}</span>
 				<strong class="ojs2fa__kpiValue">{$summary.requiredPending}</strong>
 				<span class="ojs2fa__kpiMeta">{translate key="plugins.generic.ojsoneTwoFactor.admin.kpiPendingHelp"}</span>
-			</li>
-			<li>
-				<span class="ojs2fa__kpiLabel">{translate key="plugins.generic.ojsoneTwoFactor.admin.kpiEnrolled"}</span>
-				<strong class="ojs2fa__kpiValue">{$summary.enrolled}</strong>
 			</li>
 		</ul>
 
@@ -226,7 +228,7 @@ disabled = On</pre>
 	{/if}
 
 	<footer class="ojs2fa__footer">
-		<span>OJS One · By KÜNU Technology</span>
+		<span>{include file=$brandCredit} · <a href="{$manualUrl|escape}" target="_blank" rel="noopener">{translate key="plugins.generic.ojsoneTwoFactor.manual"}</a></span>
 		<a href="{url page="twofactor" op="security"}">{translate key="plugins.generic.ojsoneTwoFactor.security.title"}</a>
 	</footer>
 </div>

@@ -1,4 +1,10 @@
 {**
+ * OJS One · Two-step verification
+ * Copyright (c) 2026 Tricahue Media Software SpA (OJS One) <https://ojsone.com>
+ * Distributed under the GNU GPL v3 with additional terms under section 7
+ * (author attribution in the interface). See LICENSE and NOTICE.
+ *}
+{**
  * The user's own two-step verification settings.
  *}
 {extends file="layouts/backend.tpl"}
@@ -7,7 +13,7 @@
 <div class="ojs2fa ojs2fa--back">
 	<p class="ojs2fa__back"><a href="{url page="user" op="profile"}">← {translate key="plugins.generic.ojsoneTwoFactor.backToProfile"}</a></p>
 	<header class="ojs2fa__masthead">
-		<div class="ojs2fa__logo" aria-label="OJS One"><span class="ojs2fa__logoOjs">OJS</span><span class="ojs2fa__logoOne">One</span><small>By KÜNU Technology</small></div>
+		{include file=$brandLogo}
 		<p class="ojs2fa__eyebrow">{translate key="plugins.generic.ojsoneTwoFactor.security.eyebrow"}</p>
 		<h1 class="ojs2fa__headline">
 			{if $enrolled}
@@ -157,7 +163,7 @@
 	{/if}
 
 	<footer class="ojs2fa__footer">
-		<span>OJS One · By KÜNU Technology</span>
+		<span>{include file=$brandCredit} · <a href="{$manualUrl|escape}" target="_blank" rel="noopener">{translate key="plugins.generic.ojsoneTwoFactor.manual"}</a></span>
 		{if $canAdminister}<a href="{url page="twofactor" op="admin"}">{translate key="plugins.generic.ojsoneTwoFactor.admin.title"}</a>{/if}
 	</footer>
 </div>

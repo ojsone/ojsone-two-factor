@@ -1,5 +1,12 @@
 <?php
 
+/**
+ * OJS One · Two-step verification
+ * Copyright (c) 2026 Tricahue Media Software SpA (OJS One) <https://ojsone.com>
+ * Distributed under the GNU GPL v3 with additional terms under section 7
+ * (author attribution in the interface). See LICENSE and NOTICE.
+ */
+
 namespace APP\plugins\generic\ojsoneTwoFactor;
 
 use APP\core\Application;
@@ -328,6 +335,7 @@ class TwoFactorHandler extends \APP\handler\Handler
             'securityUrl' => $request->url(null, 'twofactor', 'security'),
             'setupUrl' => $request->url(null, 'twofactor', 'setup'),
             'cssUrl' => $this->plugin->assetUrl($request, 'css/twoFactor.css'),
+            'brandCredit' => $this->plugin->getTemplateResource('credit.tpl'),
         ]);
         return new JSONMessage(true, $templateManager->fetch($this->plugin->getTemplateResource('profileTab.tpl')));
     }
@@ -664,6 +672,17 @@ class TwoFactorHandler extends \APP\handler\Handler
         return $time ? date($withTime ? 'Y-m-d H:i' : 'Y-m-d', $time) : '—';
     }
 
+    /** The user manual in the interface language: Spanish, Portuguese, or English for any other. */
+    private function manualFile(): string
+    {
+        $locale = \PKP\facades\Locale::getLocale();
+        return match (true) {
+            str_starts_with($locale, 'es') => 'manual-verificacion-dos-pasos.pdf',
+            str_starts_with($locale, 'pt') => 'manual-verificacao-duas-etapas.pdf',
+            default => 'manual-two-step-verification.pdf',
+        };
+    }
+
     private function display($request, string $template, array $variables, bool $backend): void
     {
         $this->_isBackendPage = $backend;
@@ -678,6 +697,9 @@ class TwoFactorHandler extends \APP\handler\Handler
             'signOutUrl' => $request->url(null, 'login', 'signOut'),
             'isBackend' => $backend,
             'cardHead' => $this->plugin->getTemplateResource('cardHead.tpl'),
+            'brandLogo' => $this->plugin->getTemplateResource('logo.tpl'),
+            'brandCredit' => $this->plugin->getTemplateResource('credit.tpl'),
+            'manualUrl' => $this->plugin->assetUrl($request, 'docs/' . $this->manualFile()),
         ]);
         $templateManager->display($this->plugin->getTemplateResource($template));
     }

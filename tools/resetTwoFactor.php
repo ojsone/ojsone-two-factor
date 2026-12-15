@@ -1,6 +1,13 @@
 <?php
 
 /**
+ * OJS One · Two-step verification
+ * Copyright (c) 2026 Tricahue Media Software SpA (OJS One) <https://ojsone.com>
+ * Distributed under the GNU GPL v3 with additional terms under section 7
+ * (author attribution in the interface). See LICENSE and NOTICE.
+ */
+
+/**
  * Emergency reset of a user's two-step verification, for when nobody who
  * can do it from the website is able to sign in.
  *

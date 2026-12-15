@@ -556,3 +556,21 @@ msgstr "The OJS files folder is inside the website."
 
 msgid "plugins.generic.ojsoneTwoFactor.admin.keyWebRoot"
 msgstr "The plugin's encryption key, like the journal's submissions, is in a folder the web server could serve. The plugin added a protection for Apache servers, but the right fix is to move files_dir out of the public folder; ask whoever manages the server."
+
+msgid "plugins.generic.ojsoneTwoFactor.manual"
+msgstr "User manual (PDF)"
+
+msgid "plugins.generic.ojsoneTwoFactor.lockNotice.subject"
+msgstr "{$site}: two-step verification temporarily locked"
+
+msgid "plugins.generic.ojsoneTwoFactor.lockNotice.greeting"
+msgstr "Dear {$username},"
+
+msgid "plugins.generic.ojsoneTwoFactor.lockNotice.body"
+msgstr "{$attempts} wrong verification codes were entered while signing in to your account on {$site}. For your security, two-step verification has been locked for {$minutes} minutes."
+
+msgid "plugins.generic.ojsoneTwoFactor.lockNotice.details"
+msgstr "Date: {$date}\nIP address: {$ip}"
+
+msgid "plugins.generic.ojsoneTwoFactor.lockNotice.advice"
+msgstr "If this was you, you can ignore this message and try again when the lock ends. If it was not you, someone knows your password: change it as soon as you can sign in and tell the journal's administrator."
